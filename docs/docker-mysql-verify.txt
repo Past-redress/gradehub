@@ -1,0 +1,15 @@
+﻿users=137
+majors=4
+classes=12
+students=120
+teachers=16
+courses=24
+offerings=108
+enrollments=1080
+graded_records_with_final_score=1032
+published_score_records=840
+admin	E7B3BBE7BB9FE7AEA1E79086E59198	系统管理员
+E59CA8E8AFBB	在读
+DRAFT	12
+PUBLISHED	84
+SUBMITTED	12

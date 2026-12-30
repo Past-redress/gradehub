@@ -51,6 +51,7 @@ jobs:
               payload = json.load(handle)
 
           assert payload['user']['role'] == 'ADMIN', payload['user']
+          assert payload['user']['realName'] == '系统管理员', payload['user']
           token = payload['token']
           request = urllib.request.Request(
               'http://127.0.0.1:8088/api/admin/dashboard',
@@ -76,6 +77,11 @@ jobs:
             -e "SELECT CONCAT((SELECT COUNT(*) FROM sys_user), ',', (SELECT COUNT(*) FROM course_offering), ',', (SELECT COUNT(*) FROM enrollment), ',', (SELECT COUNT(*) FROM course_offering WHERE grade_status='PUBLISHED'));" gradehub)
           echo "MySQL counts (users,offerings,enrollments,publishedOfferings): $counts"
           test "$counts" = "137,108,1080,84"
+
+          admin_hex=$(docker compose exec -T db mysql -uroot -pgradehub_root_2026 -N \
+            -e "SELECT HEX(real_name) FROM sys_user WHERE username='admin';" gradehub)
+          echo "MySQL admin real_name HEX: $admin_hex"
+          test "$admin_hex" = "E7B3BBE7BB9FE7AEA1E79086E59198"
 
       - name: Collect logs on failure
         if: failure()

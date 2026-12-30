@@ -51,6 +51,8 @@ gradehub/
 │  ├─ 01_schema.sql             建表语句
 │  ├─ 02_data.sql               测试数据
 │  └─ generate_seed.py          测试数据生成脚本（便于复现/扩展）
+├─ docker/
+│  └─ db-init.sql               MySQL 容器初始化入口（统一 utf8mb4 后导入三份脚本）
 ├─ scripts/                    浏览器冒烟、测试数据与报告排版脚本
 ├─ docs/screenshots/            系统运行截图
 ├─ .github/workflows/           Docker Compose CI 验证
@@ -132,7 +134,7 @@ $env:DB_PASSWORD = "gradehub123"
 
 ```bash
 cp .env.example .env        # 可按需修改数据库密码
-docker compose up -d --build
+docker compose up -d --build --wait
 ```
 
 访问：
@@ -150,7 +152,9 @@ docker compose down          # 停止容器，保留数据卷
 docker compose down -v       # 停止并删除数据库数据卷
 ```
 
-说明：数据库初始化脚本只在首次创建 `mysql_data` 数据卷时执行；若修改了 SQL 脚本，需要执行 `docker compose down -v` 后重新启动。生产环境请务必修改 `.env` 中的默认密码。
+说明：数据库初始化脚本只在首次创建 `mysql_data` 数据卷时执行；若修改了 SQL 脚本，需要执行 `docker compose down -v` 后重新启动。MySQL 容器初始化由 `docker/db-init.sql` 统一设置 `utf8mb4` 会话字符集，再按顺序 `SOURCE` 三份 SQL，避免官方镜像命令行客户端默认字符集导致中文双重编码；H2 开发模式仍直接使用同一份 01/02 脚本。生产环境请务必修改 `.env` 中的默认密码。
+
+本机已使用 Docker Desktop 4.103.0、Docker Engine 29.10.2、Docker Compose v5.8.1 与 WSL 3.0.5 实测：`docker compose up -d --build --wait` 返回成功，`db`、`backend`、`frontend` 三个服务均为 healthy；前端 `http://localhost:8088`、后端 `http://localhost:8080` 可用。
 
 ## 4. 演示账号
 
@@ -217,14 +221,21 @@ cd ..
 
 # 浏览器冒烟测试（需本机安装 Chrome/Edge，并先启动前后端；从项目根目录执行）
 node scripts/ui_capture.mjs
+
+# 针对 Docker 部署执行同一套浏览器冒烟测试（输出位置可自行调整）
+UI_BASE_URL=http://127.0.0.1:8088 UI_API_URL=http://127.0.0.1:8088 \
+  UI_OUT=docs/screenshots-docker UI_REPORT=docs/ui-smoke-report-docker.json \
+  node scripts/ui_capture.mjs
 ```
 
 测试结果摘要：
 
-- 后端在 H2 与 MySQL 8.0.45 两种环境下均完成启动与接口验证；
+- 后端在 H2、本机 MySQL 8.0.45 与容器 MySQL 8.4.13 三种环境下均完成启动与接口验证；
 - 前端生产构建成功，14 个页面通过浏览器冒烟测试，无控制台错误和异常 HTTP 响应；
 - 390px 宽度移动端无页面级横向溢出；
-- MySQL 种子数据导入成功，各表数据规模与统计结果一致。
+- MySQL 种子数据导入成功，各表数据规模与统计结果一致；
+- Docker Compose 全栈已实际构建并启动，三个服务均为 healthy；在容器环境重新执行 14 个页面的浏览器冒烟测试，结果同样为 0 个控制台错误、0 个异常 HTTP 响应；
+- 容器 MySQL 的 `sys_user.real_name` 与 `student.status` 中文字符串经 HEX 检查为正确 UTF-8 编码，管理员、教师、学生登录和成绩单查询均正常。
 
 ## 8. 说明
 

@@ -1,17 +1,19 @@
 /**
  * 本地 UI 冒烟测试与截图脚本（使用 Chrome DevTools Protocol，无额外 npm 依赖）
  * 用法：node scripts/ui_capture.mjs
- * 可通过环境变量 CHROME_PATH 指定 Chrome/Edge 路径。
+ * 可通过环境变量 CHROME_PATH 指定 Chrome/Edge 路径；
+ * 可通过 UI_BASE_URL、UI_API_URL、UI_OUT、UI_REPORT 切换到 Docker 部署或指定输出位置。
  */
 import { spawn } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-const BASE = 'http://127.0.0.1:5173'
-const API = 'http://127.0.0.1:8080'
+const BASE = process.env.UI_BASE_URL || 'http://127.0.0.1:5173'
+const API = process.env.UI_API_URL || 'http://127.0.0.1:8080'
 const CHROME = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
-const OUT = path.resolve('docs/screenshots')
+const OUT = path.resolve(process.env.UI_OUT || 'docs/screenshots')
+const REPORT_PATH = path.resolve(process.env.UI_REPORT || 'docs/ui-smoke-report.json')
 const PORT = 9229
 const profile = path.join(os.tmpdir(), `gradehub-cdp-${Date.now()}`)
 fs.mkdirSync(OUT, { recursive: true })
@@ -304,7 +306,7 @@ async function main() {
     errors,
     badResponses,
   }
-  fs.writeFileSync(path.resolve('docs/ui-smoke-report.json'), JSON.stringify(report, null, 2))
+  fs.writeFileSync(REPORT_PATH, JSON.stringify(report, null, 2))
   console.log(JSON.stringify({ pages: pages.length, gradeOffering, errors, badResponses, screenshots: pages.map((item) => item.screenshot.file) }, null, 2))
   await cdp.call('Browser.close')
   await sleep(800)

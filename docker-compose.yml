@@ -15,9 +15,8 @@ services:
       - --collation-server=utf8mb4_unicode_ci
     volumes:
       - mysql_data:/var/lib/mysql
-      - ./database/00_create_database.sql:/docker-entrypoint-initdb.d/00_create_database.sql:ro
-      - ./database/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
-      - ./database/02_data.sql:/docker-entrypoint-initdb.d/02_data.sql:ro
+      - ./database:/docker-entrypoint-initdb.d/sql:ro
+      - ./docker/db-init.sql:/docker-entrypoint-initdb.d/00-init.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]
       interval: 10s

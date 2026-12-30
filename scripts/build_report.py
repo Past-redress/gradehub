@@ -91,7 +91,8 @@ def section_intro(b: ReportBuilder) -> None:
     b.p(
         "开发和验证在 Windows 11 x64 环境下完成，使用 JDK 21 与 Maven Wrapper 构建后端，"
         "使用 Node.js 24 与 pnpm 构建前端；数据库层先用 H2 的 MySQL 兼容模式进行快速验证，"
-        "再用独立 MySQL 8 实例导入全量脚本进行等价性检查。主要软硬件环境如表 1-1 所示。"
+        "再用独立 MySQL 8 实例和 Docker MySQL 8.4 容器导入全量脚本进行等价性检查。"
+        "最终在 Docker Desktop 与 WSL 2 环境中构建并启动完整 Compose 栈。主要软硬件环境如表 1-1 所示。"
     )
     b.table(
         caption="表1-1 系统开发与验证环境",
@@ -100,9 +101,10 @@ def section_intro(b: ReportBuilder) -> None:
             ("操作系统", "Windows 11 家庭版，x64，16 GB 内存"),
             ("后端运行环境", "Oracle JDK 21；Spring Boot 4.2.1；Maven Wrapper 3.10.2"),
             ("前端运行环境", "Node.js 24.21.0；pnpm 11.28.5；Vite 8.4.6"),
-            ("数据库", "H2 内存数据库（MySQL 兼容模式）；MySQL 8.0.45 独立测试实例；编排环境使用 MySQL 8.4"),
+            ("数据库", "H2 内存数据库（MySQL 兼容模式）；MySQL 8.0.45 独立测试实例；Docker 容器 MySQL 8.4.13"),
+            ("容器环境", "Docker Desktop 4.103.0；Docker Engine 29.10.2；Docker Compose v5.8.1；WSL 3.0.5"),
             ("浏览器", "Google Chrome 158.0.8127.108；Microsoft Edge 159.0.4402.78"),
-            ("测试与构建工具", "浏览器 CDP 冒烟脚本、Maven 打包、pnpm 生产构建、Pillow 与 python-docx"),
+            ("测试与构建工具", "浏览器 CDP 冒烟脚本、Maven 打包、pnpm 生产构建、Docker Compose、Pillow 与 python-docx"),
             ("AI 辅助工具", "DeepSeek Harness 智能体（deepseek-flash），用途见 1.3 节及随附的 AI 使用说明文件"),
         ],
         widths=[4.0, 10.5],
@@ -126,8 +128,8 @@ def section_intro(b: ReportBuilder) -> None:
     b.p(
         "**数据与部署技术。** 数据库共 9 张业务表，使用外键、唯一约束和索引维护一致性；测试数据由 Python "
         "脚本生成固定可复现的 SQL。Docker 编排由 MySQL 8.4、Spring Boot 后端和 Nginx 前端三个服务组成，"
-        "数据库首次启动时依次执行建库、建表和测试数据脚本。开发环境默认加载 H2 种子数据，"
-        "MySQL profile 通过环境变量读取连接信息，便于容器化部署。"
+        "数据库首次启动时由 `docker/db-init.sql` 统一设置 utf8mb4 字符集并依次执行建库、建表和测试数据脚本。"
+        "开发环境默认加载 H2 种子数据，MySQL profile 通过环境变量读取连接信息，便于容器化部署。"
     )
     b.p(
         "**AI 辅助使用说明。** 本项目在需求梳理、代码脚手架、测试数据生成、页面与文档排版、缺陷排查等环节"
@@ -776,8 +778,8 @@ def section_testing(b: ReportBuilder) -> None:
 
     b.h2("5.1 测试环境")
     b.p(
-        "功能验证主要在 H2 开发模式下完成；数据库等价性验证使用独立的 MySQL 8.0.45 实例；"
-        "容器编排中的 MySQL 8.4 版本则用于镜像和配置设计。测试环境如表 5-1 所示。"
+        "功能验证在 H2 开发模式和 Docker Compose 部署环境中完成；数据库等价性验证使用独立的 MySQL 8.0.45 实例；"
+        "容器环境使用 Docker Desktop、WSL 2 与 MySQL 8.4.13。测试环境如表 5-1 所示。"
     )
     b.table(
         caption="表5-1 测试环境",
@@ -785,10 +787,11 @@ def section_testing(b: ReportBuilder) -> None:
         rows=[
             ("后端", "Spring Boot 4.2.1，JDK 21，Maven Wrapper 3.10.2；H2 内存数据库（MySQL 兼容模式），端口 8080"),
             ("MySQL 等价验证", "MySQL 8.0.45 独立实例（端口 3307）；后端 mysql profile，端口 8081"),
+            ("Docker 部署验证", "Docker Desktop 4.103.0，Docker Engine 29.10.2，Docker Compose v5.8.1，WSL 3.0.5；MySQL 8.4.13，前端 8088"),
             ("前端", "Node.js 24.21.0，pnpm 11.28.5，Vite 8.4.6；Vite 开发服务器端口 5173"),
             ("浏览器", "Google Chrome 158.0.8127.108（headless），Microsoft Edge 159.0.4402.78；CDP 自动化"),
             ("测试数据", "137 个用户、4 个专业、12 个班级、16 名教师、120 名学生、24 门课程、108 个教学班、1080 条选课记录"),
-            ("验证工具", "Chrome CDP 冒烟脚本、PowerShell 接口调用、Maven 打包、pnpm 生产构建、office_render 报告渲染"),
+            ("验证工具", "Chrome CDP 冒烟脚本、PowerShell/Python 接口调用、Maven 打包、pnpm 生产构建、Docker Compose、office_render 报告渲染"),
         ],
         widths=[3.3, 10.8],
         font_size=9.0,
@@ -798,7 +801,7 @@ def section_testing(b: ReportBuilder) -> None:
     b.h2("5.2 功能测试用例及结果")
     b.p(
         "测试先通过接口验证登录、权限、数据初始化、教学班名单、成绩草稿、提交、发布、退回和删除；再使用浏览器脚本"
-        "遍历三个角色共 14 个页面并截图。表 5-2 汇总了主要用例及实际结果。"
+        "遍历三个角色共 14 个页面并截图；最后在 Docker Compose 启动的环境中重复接口与页面检查。表 5-2 汇总了主要用例及实际结果。"
     )
     b.table(
         caption="表5-2 主要功能测试用例及结果",
@@ -822,6 +825,10 @@ def section_testing(b: ReportBuilder) -> None:
             ("前端生产构建", "`pnpm build` 完成 2442 个模块构建并生成 dist，无错误", "通过"),
             ("浏览器冒烟测试", "三个角色共 14 个页面在 1440×1000 下加载，控制台错误为 0、异常 HTTP 响应为 0", "通过"),
             ("窄屏布局", "390×844 下页面宽度与视口一致，无页面级横向滚动；侧边栏可打开和关闭", "通过"),
+            ("Docker 镜像与 Compose 启动", "后端、前端镜像和 MySQL 8.4 镜像构建成功；docker compose up -d --build --wait 退出码 0，三个服务均为 healthy", "通过"),
+            ("容器 MySQL 初始化", "重新创建数据卷后导入 00/01/02 三份脚本，137 用户、108 教学班、1080 选课、840 条已发布成绩", "通过"),
+            ("容器中文字符集", "管理员姓名和学籍状态的 HEX 均为正确 UTF-8；管理员、教师、学生登录与中文课程查询正常", "通过"),
+            ("Docker 端浏览器冒烟", "在 8088 容器前端重复 14 个页面检查，控制台错误和异常 HTTP 响应均为 0", "通过"),
         ],
         widths=[3.5, 8.9, 1.4],
         font_size=8.6,
@@ -831,7 +838,8 @@ def section_testing(b: ReportBuilder) -> None:
         "其中教学班与成绩链路的完整验证使用了临时新建的教学班：管理员创建教学班并自动同步 10 名学生，"
         "教师保存并提交整张成绩单，管理员发布后学生成绩单出现对应课程，随后管理员退回并删除该教学班。"
         "测试结束后恢复为原始 108 个教学班的演示数据。H2 种子数据与 MySQL 导入数据的学生、教学班、成绩记录和"
-        "成绩状态数量一致，说明建表脚本和测试数据脚本不依赖具体数据库实现。"
+        "成绩状态数量一致，说明建表脚本和测试数据脚本不依赖具体数据库实现。Docker Compose 首次初始化时发现官方 MySQL 客户端会话字符集不是 utf8mb4，"
+        "曾导致中文被二次编码；改为由 `docker/db-init.sql` 设置会话字符集后重新初始化数据卷，HEX 与接口返回均已恢复正确。"
     )
 
     b.h2("5.3 性能与兼容性测试（如有）")
@@ -854,8 +862,8 @@ def section_testing(b: ReportBuilder) -> None:
     )
     b.p(
         "兼容性方面，前端在 Chrome 与 Edge 上使用相同 Chromium 内核，1440×1000 桌面视口和 390×844 窄屏视口均完成冒烟检查；"
-        "移动端的主要导航、筛选栏和成绩单排版保持可用，图表在窄屏下自动缩窄并保留横轴标签。后端在 H2 与 MySQL 8 两种模式下"
-        "使用同一套 Repository 和业务逻辑，证明数据库切换只影响 profile 和连接配置。"
+        "移动端的主要导航、筛选栏和成绩单排版保持可用，图表在窄屏下自动缩窄并保留横轴标签。后端在 H2、独立 MySQL 8 与 Docker MySQL 8.4 三种模式下"
+        "使用同一套 Repository 和业务逻辑；Docker 前端还重复通过了 14 个页面的浏览器冒烟，证明数据库和部署方式切换只影响 profile、连接配置与运行载体。"
     )
     b.p(
         "生产构建正常完成，但 Vite 提示 ECharts 相关产物体积超过 500 kB 的默认告警线（约 1.1 MB，压缩后约 368 kB）。"
@@ -910,12 +918,13 @@ set DB_PASSWORD=gradehub123
 
     b.p(
         "**（3）Docker Compose 容器模式。** 仓库根目录的 `docker-compose.yml` 定义 `db`、`backend`、`frontend` 三个服务："
-        "`db` 使用 MySQL 8.4 并在首次创建数据卷时按顺序执行三份 SQL；`backend` 使用多阶段 Maven 镜像构建 Spring Boot JAR，"
-        "以非 root 用户和 `mysql` profile 运行；`frontend` 使用 Node 构建后由 Nginx 监听 80 端口，并反向代理 `/api`。"
+        "`db` 使用 MySQL 8.4 并在首次创建数据卷时由 `docker/db-init.sql` 设置 utf8mb4 会话字符集，再按顺序 `SOURCE` 三份 SQL；"
+        "`backend` 使用多阶段 Maven 镜像构建 Spring Boot JAR，以非 root 用户和 `mysql` profile 运行；"
+        "`frontend` 使用 Node 构建后由 Nginx 监听 80 端口，并反向代理 `/api`。"
         "数据库不向宿主机暴露端口，避免与本机 MySQL 冲突；如需外部连接可自行增加 `3307:3306` 端口映射。"
     )
     b.code(
-        r"""docker compose up -d --build
+        r"""docker compose up -d --build --wait
 docker compose ps
 docker compose logs -f backend
 
@@ -929,10 +938,21 @@ docker compose down -v""",
         font_size=8.0,
     )
     b.p(
-        "**验证说明。** 课程设计所用 Windows 11 实验机没有安装 Docker Desktop，WSL 2 也未启用，因此本次未能实际执行 "
-        "`docker compose up`；已对 Dockerfile、Compose 配置、Nginx 反向代理和 SQL 初始化链进行静态复核，"
-        "并使用本机独立 MySQL 8 实例完成了与容器后端等价的 `mysql` profile 启动、表结构导入、测试数据导入和接口验证。"
-        "在具备 Docker Desktop 或 Linux Docker Engine 的环境中，可按上述命令构建并演示。"
+        "**实测验证。** 在 Windows 11 家庭版、Docker Desktop 4.103.0、Docker Engine 29.10.2、"
+        "Docker Compose v5.8.1 和 WSL 3.0.5 环境中实际执行 `docker compose up -d --build --wait` 成功，"
+        "`db`、`backend`、`frontend` 三个服务均为 healthy。访问 `http://localhost:8088` 可正常获得前端单页应用，"
+        "`/api` 由 Nginx 反向代理到后端；管理员、教师和学生登录及主要业务接口均可用。"
+    )
+    b.p(
+        "在该容器环境中，MySQL 8.4.13 中保存 137 个用户、4 个专业、12 个班级、120 名学生、16 名教师、24 门课程、"
+        "108 个教学班、1080 条选课记录和 840 条已发布成绩；管理员姓名与学籍状态的中文字符串 HEX 经检查为正确 UTF-8，"
+        "接口返回的中文姓名和课程名称也正常。使用同一浏览器冒烟脚本针对 `http://127.0.0.1:8088` 重新执行，"
+        "14 个页面全部加载成功，控制台错误与异常 HTTP 响应均为 0。"
+    )
+    b.p(
+        "MySQL 官方镜像初始化时，命令行客户端会话的默认字符集不是 utf8mb4，曾把中文测试数据保存为二次编码。"
+        "项目保留 H2 可直接使用的原始 SQL，并增加 `docker/db-init.sql` 作为容器专用入口：先执行 `SET NAMES utf8mb4`，"
+        "再 `SOURCE` 建库、建表和测试数据脚本。清空数据卷重新初始化后，数据库与接口中的中文均已验证正确。"
     )
 
     b.h2("6.2 系统运行环境要求与访问方式")
@@ -954,7 +974,7 @@ docker compose down -v""",
     b.p(
         "H2 开发模式的前端地址为 `http://127.0.0.1:5173`，后端地址为 `http://localhost:8080`；Docker 模式的前端地址为 "
         "`http://localhost:8088`，后端地址仍为 `http://localhost:8080`。后端的业务接口统一以 `/api` 开头，"
-        "健康检查使用 Spring Boot Actuator。默认演示账号如表 6-2 所示。"
+        "健康检查使用 Spring Boot Actuator。项目源码仓库为 https://github.com/Past-redress/gradehub 。默认演示账号如表 6-2 所示。"
     )
     b.table(
         caption="表6-2 默认演示账号",
@@ -995,8 +1015,10 @@ def section_summary(b: ReportBuilder) -> None:
         "在同一套代码下通过 profile 切换数据库，从而兼顾开发效率与部署一致性。"
     )
     b.p(
-        "从验证结果看，Maven 编译、pnpm 生产构建、接口调用、MySQL 全量导入、浏览器冒烟和窄屏检查均通过；"
-        "14 个角色页面在桌面视口可正常加载，三个类别的测试账号均可完成各自的主要流程。项目还通过统一的界面语言、"
+        "从验证结果看，Maven 编译、pnpm 生产构建、接口调用、MySQL 8.0.45 与 Docker MySQL 8.4 全量导入、浏览器冒烟、"
+        "窄屏检查和 Docker Compose 全栈启动均通过；14 个角色页面在桌面视口可正常加载，三个类别的测试账号均可完成各自的主要流程，"
+        "容器 MySQL 初始化后的中文数据也已通过 HEX 和接口核对。项目源码已推送至 "
+        "https://github.com/Past-redress/gradehub 。项目还通过统一的界面语言、"
         "访问令牌安全设计、可复用的组件和清晰的数据模型，为后续扩展选课、审批和教学质量分析等功能提供了基础。"
     )
 
@@ -1014,9 +1036,12 @@ def section_summary(b: ReportBuilder) -> None:
         "测试时对不完整教学班提交返回明确的 400 提示，验证了服务的拦截逻辑。"
     )
     b.p(
-        "**（3）测试数据规模与数据库兼容。** 需要同时覆盖多专业、多班级、多学期和多状态。项目用 Python 脚本生成固定可复现的 "
-        "SQL，按每个教学班 10 名学生组织选课记录；在 H2 与 MySQL 8 中分别导入并比较用户、教学班、选课和已发布成绩数量。"
-        "导入中文数据时使用 utf8mb4 字符集，并确认命令行显示乱码只是终端编码问题，接口原始 JSON 与数据库内容正常。"
+        "**（3）测试数据规模与数据库字符集。** 需要同时覆盖多专业、多班级、多学期和多状态。项目用 Python 脚本生成固定可复现的 "
+        "SQL，按每个教学班 10 名学生组织选课记录；在 H2、MySQL 8.0.45 与 Docker MySQL 8.4.13 中分别导入并比较用户、"
+        "教学班、选课和已发布成绩数量。容器初始化时发现官方 mysql 命令行客户端会话默认使用 latin1，直接导入 UTF-8 SQL "
+        "会把管理员姓名等中文保存为二次编码。排查确认源 SQL 文件编码正确后，项目新增 `docker/db-init.sql`：先执行 "
+        "`SET NAMES utf8mb4`，再 `SOURCE` 原始三份脚本。H2 不支持 `SET NAMES`，因此共享 SQL 保持原样，由 H2 直接加载。"
+        "重新创建数据卷并初始化后，管理员姓名 HEX 为 `E7B3BBE7BB9FE7AEA1E79086E59198`，数据库与接口中文均正确。"
     )
     b.p(
         "**（4）窄屏图表的可读性。** 成绩趋势图在 390 像素宽度下，过长的学期标签会挤占横轴。解决方式是统一学期格式函数，"
@@ -1037,10 +1062,11 @@ def section_summary(b: ReportBuilder) -> None:
         "并增加登录限流、验证码和密码重置流程。"
     )
     b.p(
-        "第三，测试以接口冒烟、浏览器冒烟和全量数据导入为主，尚未建立单元测试、集成测试套件和持续集成流程；"
-        "生产使用前应补充服务层与 Repository 的自动化测试，并在目标部署环境进行容量和并发验证。"
-        "第四，容器配置和 MySQL profile 已经完成并在本机 MySQL 环境下进行了等价验证，但实验机缺少 Docker Desktop/WSL 2，"
-        "尚未实际运行容器编排，需要在具备容器运行时的环境中补做构建与演示验证。"
+        "第三，测试以接口冒烟、浏览器冒烟、全量数据导入和容器启动为主，服务层与 Repository 级的单元测试、集成测试覆盖仍不充分；"
+        "仓库已增加 GitHub Actions 的 Docker Compose 验证工作流，但编写本报告时托管运行器的任务仍在排队，尚未取得完成结论。"
+        "生产使用前应补充自动化测试，并在目标部署环境进行容量和并发验证。"
+        "第四，Docker Compose 全栈已在本机 Docker Desktop + WSL 2 中实际构建并运行通过，Nginx、Spring Boot 与 MySQL 8.4 三个服务均为 healthy；"
+        "尚未在独立 Linux Docker Engine 上进行长期稳定性和多实例并发验证。"
     )
     b.p(
         "第五，业务功能还可以继续扩展：学生自主选课与退课、重修与缓考管理、课程目标达成度、教学班容量上限的细粒度校验、"
@@ -1088,6 +1114,10 @@ def appendices(b: ReportBuilder) -> None:
 │  ├─ 01_schema.sql
 │  ├─ 02_data.sql
 │  └─ generate_seed.py
+├─ docker/
+│  └─ db-init.sql         容器初始化：SET NAMES utf8mb4 后加载 SQL
+├─ .github/workflows/
+│  └─ docker-verify.yml   GitHub Actions Docker Compose 验证
 ├─ scripts/
 │  ├─ ui_capture.mjs      浏览器冒烟与截图
 │  ├─ make_report_assets.py  报告图形生成

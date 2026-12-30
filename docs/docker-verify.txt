@@ -1,0 +1,57 @@
+# Docker Compose 验证记录 2026-12-31
+
+环境：Windows 11 家庭版；Docker Desktop 4.103.0；Docker Engine 29.10.2；
+Docker Compose v5.8.1；WSL 3.0.5。
+
+## 构建与启动
+
+命令：`docker compose up -d --build --wait --wait-timeout 900`
+结果：exit code 0。
+
+服务状态：
+
+NAME                  IMAGE               SERVICE    STATUS                    PORTS
+gradehub-backend-1    gradehub-backend    backend    Up (healthy)              0.0.0.0:8080->8080/tcp
+gradehub-db-1         mysql:8.4           db         Up (healthy)              3306/tcp, 33060/tcp
+gradehub-frontend-1   gradehub-frontend   frontend   Up (healthy)              0.0.0.0:8088->80/tcp
+
+数据库字符集修复：官方 MySQL 镜像初始化时命令行客户端会话默认字符集不是 utf8mb4，
+导致测试数据中的中文被二次编码。现由 docker/db-init.sql 执行 SET NAMES utf8mb4，
+再 SOURCE 三份 SQL 脚本；清空 mysql_data 数据卷后重新初始化。
+
+## 数据库核验
+
+users=137
+majors=4
+classes=12
+students=120
+teachers=16
+courses=24
+offerings=108
+enrollments=1080
+graded_records_with_final_score=1032
+published_score_records=840
+admin_name_hex=E7B3BBE7BB9FE7AEA1E79086E59198
+admin_name=系统管理员
+student_status_hex=E59CA8E8AFBB
+student_status=在读
+DRAFT=12
+PUBLISHED=84
+SUBMITTED=12
+mysql_version=8.4.13
+
+## 接口、前端与浏览器验证
+
+- GET http://127.0.0.1:8088/ -> 200，HTML；GET /admin/students（SPA fallback）-> 200。
+- GET http://127.0.0.1:8080/actuator/health -> 200，{"status":"UP"}。
+- 管理员 admin 登录成功，realName=系统管理员，role=ADMIN。
+- 管理员数据总览：studentCount=120，teacherCount=16，courseCount=24，
+  offeringCount=108，publishedRecordCount=840，failCount=38，
+  averageScore=72.9，passRate=95.5；教学班状态 DRAFT=12、SUBMITTED=12、PUBLISHED=84。
+- 学生 2024010101 登录成功，realName=孙博文；已发布课程 7 门，GPA=2.15；
+  成绩单 7 条，首门课程为“编译原理”。
+- 未知接口 GET /api/not-exists -> 404，message=接口不存在。
+- 浏览器冒烟（http://127.0.0.1:8088）：14 个页面全部加载，控制台错误 0，
+  异常 HTTP 响应 0；390px 窄屏无页面级横向溢出。截图位于 docs/screenshots-docker/。
+- 详细机器可读结果：docs/docker-verify-report.json、docs/docker-mysql-verify.txt、
+  docs/ui-smoke-report-docker.json。

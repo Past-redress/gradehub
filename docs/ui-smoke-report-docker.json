@@ -1,0 +1,324 @@
+{
+  "base": "http://127.0.0.1:8088",
+  "api": "http://127.0.0.1:8088",
+  "generatedAt": "2026-12-30T18:10:39.565Z",
+  "gradeOffering": {
+    "id": 76,
+    "status": "DRAFT",
+    "course": "计算机网络"
+  },
+  "pages": [
+    {
+      "label": "管理员-数据总览",
+      "route": "/admin/dashboard",
+      "title": "数据总览",
+      "textLength": 1015,
+      "sidebar": [
+        "数据总览",
+        "学生管理",
+        "教师管理",
+        "课程库",
+        "专业建设",
+        "班级管理",
+        "教学班管理",
+        "教学质量分析"
+      ],
+      "selectors": {
+        ".stats-grid": true,
+        ".panel": true
+      },
+      "screenshot": {
+        "file": "02-admin-dashboard.png",
+        "width": 1440,
+        "height": 1968
+      }
+    },
+    {
+      "label": "管理员-学生管理",
+      "route": "/admin/students",
+      "title": "学生管理",
+      "textLength": 1761,
+      "sidebar": [
+        "数据总览",
+        "学生管理",
+        "教师管理",
+        "课程库",
+        "专业建设",
+        "班级管理",
+        "教学班管理",
+        "教学质量分析"
+      ],
+      "selectors": {
+        ".data-table": true
+      },
+      "screenshot": {
+        "file": "03-admin-students.png",
+        "width": 1440,
+        "height": 1085
+      }
+    },
+    {
+      "label": "管理员-教师管理",
+      "route": "/admin/teachers",
+      "title": "教师管理",
+      "textLength": 1782,
+      "sidebar": [
+        "数据总览",
+        "学生管理",
+        "教师管理",
+        "课程库",
+        "专业建设",
+        "班级管理",
+        "教学班管理",
+        "教学质量分析"
+      ],
+      "selectors": {
+        ".data-table": true
+      },
+      "screenshot": {
+        "file": "04-admin-teachers.png",
+        "width": 1440,
+        "height": 1438
+      }
+    },
+    {
+      "label": "管理员-课程库",
+      "route": "/admin/courses",
+      "title": "课程库",
+      "textLength": 1719,
+      "sidebar": [
+        "数据总览",
+        "学生管理",
+        "教师管理",
+        "课程库",
+        "专业建设",
+        "班级管理",
+        "教学班管理",
+        "教学质量分析"
+      ],
+      "selectors": {
+        ".data-table": true
+      },
+      "screenshot": {
+        "file": "05-admin-courses.png",
+        "width": 1440,
+        "height": 1951
+      }
+    },
+    {
+      "label": "管理员-教学班管理",
+      "route": "/admin/offerings",
+      "title": "教学班管理",
+      "textLength": 14756,
+      "sidebar": [
+        "数据总览",
+        "学生管理",
+        "教师管理",
+        "课程库",
+        "专业建设",
+        "班级管理",
+        "教学班管理",
+        "教学质量分析"
+      ],
+      "selectors": {
+        ".offering-card, .data-table": true
+      },
+      "screenshot": {
+        "file": "06-admin-offerings.png",
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "label": "管理员-专业建设",
+      "route": "/admin/majors",
+      "title": "专业建设",
+      "textLength": 576,
+      "sidebar": [
+        "数据总览",
+        "学生管理",
+        "教师管理",
+        "课程库",
+        "专业建设",
+        "班级管理",
+        "教学班管理",
+        "教学质量分析"
+      ],
+      "selectors": {
+        ".major-grid, .major-card": true
+      },
+      "screenshot": {
+        "file": "07-admin-majors.png",
+        "width": 1440,
+        "height": 1101
+      }
+    },
+    {
+      "label": "管理员-班级管理",
+      "route": "/admin/classes",
+      "title": "班级管理",
+      "textLength": 1104,
+      "sidebar": [
+        "数据总览",
+        "学生管理",
+        "教师管理",
+        "课程库",
+        "专业建设",
+        "班级管理",
+        "教学班管理",
+        "教学质量分析"
+      ],
+      "selectors": {
+        ".class-grid, .data-table": true
+      },
+      "screenshot": {
+        "file": "08-admin-classes.png",
+        "width": 1440,
+        "height": 1181
+      }
+    },
+    {
+      "label": "管理员-教学质量分析",
+      "route": "/admin/analytics",
+      "title": "教学质量分析",
+      "textLength": 3784,
+      "sidebar": [
+        "数据总览",
+        "学生管理",
+        "教师管理",
+        "课程库",
+        "专业建设",
+        "班级管理",
+        "教学班管理",
+        "教学质量分析"
+      ],
+      "selectors": {
+        "canvas": true
+      },
+      "screenshot": {
+        "file": "09-admin-analytics.png",
+        "width": 1440,
+        "height": 2881
+      }
+    },
+    {
+      "label": "教师-教学工作台",
+      "route": "/teacher/dashboard",
+      "title": "教学工作台",
+      "textLength": 877,
+      "sidebar": [
+        "教学工作台",
+        "我的教学班"
+      ],
+      "selectors": {
+        ".panel": true
+      },
+      "screenshot": {
+        "file": "10-teacher-dashboard.png",
+        "width": 1440,
+        "height": 1534
+      }
+    },
+    {
+      "label": "教师-我的教学班",
+      "route": "/teacher/offerings",
+      "title": "我的教学班",
+      "textLength": 1760,
+      "sidebar": [
+        "教学工作台",
+        "我的教学班"
+      ],
+      "selectors": {
+        ".offering-card": true
+      },
+      "screenshot": {
+        "file": "11-teacher-offerings.png",
+        "width": 1440,
+        "height": 2466
+      }
+    },
+    {
+      "label": "教师-成绩录入",
+      "route": "/teacher/offerings/76/grades",
+      "title": "成绩录入",
+      "textLength": 941,
+      "sidebar": [
+        "教学工作台",
+        "我的教学班"
+      ],
+      "selectors": {
+        ".grade-table, .data-table": true
+      },
+      "screenshot": {
+        "file": "12-teacher-grade-entry.png",
+        "width": 1440,
+        "height": 1205
+      }
+    },
+    {
+      "label": "学生-我的学业",
+      "route": "/student/dashboard",
+      "title": "我的学业",
+      "textLength": 711,
+      "sidebar": [
+        "我的学业",
+        "成绩单",
+        "学业分析"
+      ],
+      "selectors": {
+        ".panel": true
+      },
+      "screenshot": {
+        "file": "13-student-dashboard.png",
+        "width": 1440,
+        "height": 1494
+      }
+    },
+    {
+      "label": "学生-成绩单",
+      "route": "/student/transcript",
+      "title": "成绩单",
+      "textLength": 906,
+      "sidebar": [
+        "我的学业",
+        "成绩单",
+        "学业分析"
+      ],
+      "selectors": {
+        ".transcript-table": true
+      },
+      "screenshot": {
+        "file": "14-student-transcript.png",
+        "width": 1440,
+        "height": 1019
+      }
+    },
+    {
+      "label": "学生-学业分析",
+      "route": "/student/analytics",
+      "title": "学业分析",
+      "textLength": 955,
+      "sidebar": [
+        "我的学业",
+        "成绩单",
+        "学业分析"
+      ],
+      "selectors": {
+        "canvas": true
+      },
+      "screenshot": {
+        "file": "15-student-analytics.png",
+        "width": 1440,
+        "height": 1554
+      }
+    }
+  ],
+  "mobileLayout": {
+    "innerWidth": 390,
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "bodyScrollWidth": 390
+  },
+  "errors": [],
+  "badResponses": []
+}
