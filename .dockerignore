@@ -1,0 +1,13 @@
+.git
+.gitignore
+.idea
+.vscode
+*.zip
+docs
+frontend
+**/node_modules
+**/target
+**/.DS_Store
+backend/.mvn
+backend/mvnw
+backend/mvnw.cmd
