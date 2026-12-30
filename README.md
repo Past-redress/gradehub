@@ -6,6 +6,8 @@ GradeHub 是一个面向高校教务场景的成绩管理平台，覆盖 **教�
 - 前端：Vue 3.5 + Vue Router 5 + Vite 8 + ECharts 6 + Axios
 - 部署：Docker Compose（MySQL 8.4 + 后端 + Nginx 前端）
 - 测试数据：4 个专业、12 个行政班、16 名教师、120 名学生、24 门课程、108 个教学班、1080 条选课记录
+- 源码仓库：[Past-redress/gradehub](https://github.com/Past-redress/gradehub)
+- 容器验证：[`.github/workflows/docker-verify.yml`](.github/workflows/docker-verify.yml) 在 GitHub Actions 中构建并启动完整 Compose 栈
 
 ---
 
@@ -51,6 +53,7 @@ gradehub/
 │  └─ generate_seed.py          测试数据生成脚本（便于复现/扩展）
 ├─ scripts/                    浏览器冒烟、测试数据与报告排版脚本
 ├─ docs/screenshots/            系统运行截图
+├─ .github/workflows/           Docker Compose CI 验证
 ├─ docker-compose.yml
 ├─ .env.example
 └─ README.md
