@@ -272,10 +272,6 @@
           <input v-model.number="form.capacity" class="input" type="number" min="1" max="500" required />
         </label>
         <label class="field">
-          <span>平时成绩占比（%）</span>
-          <input v-model.number="form.regularWeightPercent" class="input" type="number" min="0" max="100" step="1" required />
-        </label>
-        <label class="field">
           <span>上课时间</span>
           <input v-model.trim="form.schedule" class="input" placeholder="如 周一 3-4 节" maxlength="80" />
         </label>
@@ -286,8 +282,7 @@
         <p class="inline-note span-2">
           <Info :size="15" />
           <span>
-            总评成绩 = 平时成绩 × {{ form.regularWeightPercent }}% + 期末成绩 × {{ 100 - Number(form.regularWeightPercent) }}%；
-            修改占比会重新计算已录成绩。
+            总评成绩 = 平时成绩 × 30% + 期末成绩 × 70%，该比例由系统统一设置。
           </span>
         </p>
         <p v-if="formError" class="form-error span-2">{{ formError }}</p>
@@ -325,7 +320,7 @@
           <span><CalendarDays :size="14" />{{ formatDate(gradeSheet.offering.createdAt) }} 创建</span>
           <span><Clock3 :size="14" />{{ gradeSheet.offering.schedule || '未排课' }}</span>
           <span><MapPin :size="14" />{{ gradeSheet.offering.location || '未安排地点' }}</span>
-          <span><Percent :size="14" />平时 {{ Math.round(Number(gradeSheet.offering.regularWeight) * 100) }}%</span>
+          <span><Percent :size="14" />平时30% · 期末70%</span>
         </div>
         <div class="table-wrap grade-table-wrap">
           <table class="data-table grade-table">
@@ -441,7 +436,6 @@ const form = reactive({
   classId: '',
   semester: '',
   capacity: 50,
-  regularWeightPercent: 40,
   schedule: '',
   location: '',
 })
@@ -493,7 +487,6 @@ function resetForm() {
     classId: '',
     semester: options.value?.semesters?.[0] || '',
     capacity: 50,
-    regularWeightPercent: 40,
     schedule: '',
     location: '',
   })
@@ -517,7 +510,6 @@ function openEdit(item) {
     classId: item.classId,
     semester: item.semester,
     capacity: item.capacity,
-    regularWeightPercent: Math.round(Number(item.regularWeight) * 100),
     schedule: item.schedule || '',
     location: item.location || '',
   })
@@ -531,9 +523,6 @@ async function saveOffering() {
   }
   if (!form.teacherId) return (formError.value = '请选择授课教师')
   if (!form.capacity || form.capacity < 1) return (formError.value = '课程容量至少为 1')
-  if (form.regularWeightPercent === '' || Number(form.regularWeightPercent) < 0 || Number(form.regularWeightPercent) > 100) {
-    return (formError.value = '平时成绩占比需在 0% 到 100% 之间')
-  }
   saving.value = true
   try {
     const common = {
@@ -541,7 +530,6 @@ async function saveOffering() {
       schedule: form.schedule || null,
       location: form.location || null,
       capacity: Number(form.capacity),
-      regularWeight: Number(form.regularWeightPercent) / 100,
     }
     if (editing.value) {
       await adminApi.updateOffering(editingId.value, common)
@@ -683,7 +671,7 @@ onMounted(async () => {
   padding: 14px 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #fff;
+  background: #ffffff;
   box-shadow: var(--shadow-sm);
 }
 
@@ -692,22 +680,22 @@ onMounted(async () => {
   height: 9px;
   border-radius: 50%;
   background: var(--primary);
-  box-shadow: 0 0 0 5px rgba(47, 92, 246, 0.1);
+  box-shadow: 0 0 0 5px rgba(108, 108, 108, 0.1);
   flex: 0 0 auto;
 }
 
 .flow-dot.draft {
-  background: #f0a020;
-  box-shadow: 0 0 0 5px rgba(240, 160, 32, 0.12);
+  background: #b1b1b1;
+  box-shadow: 0 0 0 5px rgba(177, 177, 177, 0.12);
 }
 
 .flow-dot.submitted {
-  background: #3d6cf6;
+  background: #777777;
 }
 
 .flow-dot.published {
-  background: #10a794;
-  box-shadow: 0 0 0 5px rgba(16, 167, 148, 0.12);
+  background: #959595;
+  box-shadow: 0 0 0 5px rgba(149, 149, 149, 0.12);
 }
 
 .flow-cell small {
@@ -744,8 +732,8 @@ onMounted(async () => {
   width: 34px;
   height: 34px;
   border-radius: 11px;
-  color: #3152d8;
-  background: #e4ebff;
+  color: #606060;
+  background: #ebebeb;
   font-size: 13px;
   font-weight: 700;
 }
@@ -756,7 +744,7 @@ onMounted(async () => {
 
 .slash {
   margin: 0 2px;
-  color: #b7c1d3;
+  color: #c0c0c0;
 }
 
 .offering-actions {
@@ -771,8 +759,8 @@ onMounted(async () => {
 }
 
 .icon-button.publish {
-  color: #0a8877;
-  background: #e9faf6;
+  color: #797979;
+  background: #f6f6f6;
 }
 
 .id-context,
@@ -781,15 +769,15 @@ onMounted(async () => {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
   margin-bottom: 18px;
-  border: 1px solid #e9edf5;
+  border: 1px solid #ededed;
   border-radius: 12px;
   overflow: hidden;
-  background: #e9edf5;
+  background: #ededed;
 }
 
 .edit-context > div {
   padding: 11px 14px;
-  background: #f9fbff;
+  background: #fbfbfb;
 }
 
 .edit-context span {
@@ -814,8 +802,8 @@ onMounted(async () => {
 .grade-stat-row > div {
   padding: 11px 12px;
   border-radius: 11px;
-  background: #f7f9fd;
-  border: 1px solid #eef2f8;
+  background: #f9f9f9;
+  border: 1px solid #f2f2f2;
 }
 
 .grade-stat-row span {
@@ -832,7 +820,7 @@ onMounted(async () => {
 }
 
 .danger-text {
-  color: #c62944;
+  color: #696969;
 }
 
 .grade-meta-line {
@@ -853,7 +841,7 @@ onMounted(async () => {
 .grade-table-wrap {
   max-height: 420px;
   overflow: auto;
-  border: 1px solid #edf1f7;
+  border: 1px solid #f1f1f1;
   border-radius: 12px;
 }
 
@@ -881,7 +869,7 @@ onMounted(async () => {
   align-items: center;
   gap: 10px;
   padding: 28px 16px;
-  color: #c62944;
+  color: #696969;
   font-size: 12.5px;
 }
 

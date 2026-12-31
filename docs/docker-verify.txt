@@ -1,57 +1,39 @@
-# Docker Compose 验证记录 2026-12-31
+# Docker Compose 与三环境验证记录
 
 环境：Windows 11 家庭版；Docker Desktop 4.103.0；Docker Engine 29.10.2；
-Docker Compose v5.8.1；WSL 3.0.5。
+Docker Compose v5.8.1；WSL 3.0.5；MySQL 8.4.13（容器）/ MySQL 8.0.45（独立实例）。
 
-## 构建与启动
+## 追加需求后的最终构建
 
-命令：`docker compose up -d --build --wait --wait-timeout 900`
-结果：exit code 0。
+命令：`docker compose up -d --build --wait`
+结果：exit code 0，db、backend、frontend 三个服务均为 healthy。
 
-服务状态：
+- 前端：http://localhost:8088
+- 后端：http://localhost:8080
+- 数据库只在 Compose 内部网络暴露 3306/33060。
 
-NAME                  IMAGE               SERVICE    STATUS                    PORTS
-gradehub-backend-1    gradehub-backend    backend    Up (healthy)              0.0.0.0:8080->8080/tcp
-gradehub-db-1         mysql:8.4           db         Up (healthy)              3306/tcp, 33060/tcp
-gradehub-frontend-1   gradehub-frontend   frontend   Up (healthy)              0.0.0.0:8088->80/tcp
+数据库初始化继续由 `docker/db-init.sql` 先执行 `SET NAMES utf8mb4`，再依次
+`SOURCE` `00_create_database.sql`、`01_schema.sql`、`02_data.sql`。
 
-数据库字符集修复：官方 MySQL 镜像初始化时命令行客户端会话默认字符集不是 utf8mb4，
-导致测试数据中的中文被二次编码。现由 docker/db-init.sql 执行 SET NAMES utf8mb4，
-再 SOURCE 三份 SQL 脚本；清空 mysql_data 数据卷后重新初始化。
+## 数据与接口核验
 
-## 数据库核验
+- users=137，majors=4，classes=12，students=120，teachers=16，courses=24，
+  offerings=108，enrollments=1080。
+- 已登记总评（final_score 非空）=1032；已发布最终成绩=840；
+  不及格记录=44；平均分=72.5；及格率=94.8%。
+- 已发布教学班状态：DRAFT=12、SUBMITTED=12、PUBLISHED=84。
+- admin 姓名 HEX 为 `E7B3BBE7BB9FE7AEA1E79086E59198`（系统管理员）。
+- 学生 2024010101（孙博文）：已发布课程 7 门、成绩单 7 条、GPA=2.11。
+- 未知接口 GET /api/not-exists 返回 404，message=接口不存在。
 
-users=137
-majors=4
-classes=12
-students=120
-teachers=16
-courses=24
-offerings=108
-enrollments=1080
-graded_records_with_final_score=1032
-published_score_records=840
-admin_name_hex=E7B3BBE7BB9FE7AEA1E79086E59198
-admin_name=系统管理员
-student_status_hex=E59CA8E8AFBB
-student_status=在读
-DRAFT=12
-PUBLISHED=84
-SUBMITTED=12
-mysql_version=8.4.13
+## 验证环境
 
-## 接口、前端与浏览器验证
-
-- GET http://127.0.0.1:8088/ -> 200，HTML；GET /admin/students（SPA fallback）-> 200。
-- GET http://127.0.0.1:8080/actuator/health -> 200，{"status":"UP"}。
-- 管理员 admin 登录成功，realName=系统管理员，role=ADMIN。
-- 管理员数据总览：studentCount=120，teacherCount=16，courseCount=24，
-  offeringCount=108，publishedRecordCount=840，failCount=38，
-  averageScore=72.9，passRate=95.5；教学班状态 DRAFT=12、SUBMITTED=12、PUBLISHED=84。
-- 学生 2024010101 登录成功，realName=孙博文；已发布课程 7 门，GPA=2.15；
-  成绩单 7 条，首门课程为“编译原理”。
-- 未知接口 GET /api/not-exists -> 404，message=接口不存在。
-- 浏览器冒烟（http://127.0.0.1:8088）：14 个页面全部加载，控制台错误 0，
-  异常 HTTP 响应 0；390px 窄屏无页面级横向溢出。截图位于 docs/screenshots-docker/。
-- 详细机器可读结果：docs/docker-verify-report.json、docs/docker-mysql-verify.txt、
-  docs/ui-smoke-report-docker.json。
+- H2 开发模式验证通过，结果见 `docs/verify-h2-new.json`。
+- 独立 MySQL 8.0.45（端口 3307）mysql profile 验证通过，结果见
+  `docs/verify-mysql-new.json`。
+- Docker Compose（MySQL 8.4.13）验证通过，结果见
+  `docs/docker-verify-report.json`。
+- 浏览器冒烟：14 个页面加载成功，控制台错误 0，异常 HTTP 响应 0；
+  登录页演示账号下拉可选 admin、T2023001、2024010101；
+  390px 窄屏无页面级横向溢出。截图位于 `docs/screenshots/`，机器可读结果见
+  `docs/ui-smoke-report.json`。

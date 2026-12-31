@@ -57,7 +57,7 @@ public class CourseOffering {
     private Integer capacity = 60;
 
     @Column(name = "regular_weight", nullable = false, precision = 4, scale = 2)
-    private BigDecimal regularWeight = new BigDecimal("0.40");
+    private BigDecimal regularWeight = new BigDecimal("0.30");
 
     @Enumerated(EnumType.STRING)
     @Column(name = "grade_status", nullable = false, length = 20)

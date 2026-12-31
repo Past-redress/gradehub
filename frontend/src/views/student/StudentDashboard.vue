@@ -28,7 +28,7 @@
           <span class="gpa-label">累计平均绩点</span>
           <strong>{{ formatGpa(summary.gpa) }}</strong>
           <div class="gpa-scale">
-            <span :style="{ width: `${Math.min(100, (Number(summary.gpa || 0) / 4) * 100)}%` }"></span>
+            <span :style="{ width: `${Math.min(100, (Number(summary.gpa || 0) / 5) * 100)}%` }"></span>
           </div>
           <div class="gpa-foot">
             <span>平均分 {{ formatScore(summary.averageScore) }}</span>
@@ -147,7 +147,7 @@ const greeting = computed(() => {
   return '晚上好'
 })
 
-const gpaChart = computed(() => lineOption(dashboard.value?.gpaTrend || [], { seriesName: '学期绩点', yMin: 0, yMax: 4 }))
+const gpaChart = computed(() => lineOption(dashboard.value?.gpaTrend || [], { seriesName: '学期绩点', yMin: 0, yMax: 5 }))
 const distributionChart = computed(() => {
   const items = dashboard.value?.gradeDistribution || []
   return barOption(items, {
@@ -196,12 +196,12 @@ onMounted(load)
   padding: 30px 34px;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  color: #fff;
+  color: #ffffff;
   background:
-    radial-gradient(circle at 78% 20%, rgba(126, 112, 255, 0.34), transparent 31%),
-    radial-gradient(circle at 20% 120%, rgba(31, 176, 190, 0.32), transparent 34%),
-    linear-gradient(118deg, #101c3b 0%, #24356f 100%);
-  box-shadow: 0 23px 55px rgba(22, 37, 86, 0.25);
+    radial-gradient(circle at 78% 20%, rgba(132, 132, 132, 0.34), transparent 31%),
+    radial-gradient(circle at 20% 120%, rgba(160, 160, 160, 0.32), transparent 34%),
+    linear-gradient(118deg, #1d1d1d 0%, #393939 100%);
+  box-shadow: 0 23px 55px rgba(40, 40, 40, 0.25);
 }
 
 .student-intro {
@@ -216,7 +216,7 @@ onMounted(load)
   gap: 6px;
   padding: 5px 9px;
   border-radius: 99px;
-  color: #dcdfff;
+  color: #e1e1e1;
   background: rgba(255, 255, 255, 0.1);
   font-size: 11px;
   font-weight: 600;
@@ -230,7 +230,7 @@ onMounted(load)
 
 .student-intro p {
   margin-top: 8px;
-  color: #bac9e7;
+  color: #c8c8c8;
   font-size: 12.5px;
 }
 
@@ -250,15 +250,15 @@ onMounted(load)
   padding: 0 14px;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #eef3ff;
+  color: #f3f3f3;
   font-size: 12px;
   font-weight: 600;
   transition: 0.18s ease;
 }
 
 .hero-action.primary {
-  color: #1a2e63;
-  background: #eef1ff;
+  color: #313131;
+  background: #f1f1f1;
   border-color: transparent;
 }
 
@@ -268,7 +268,7 @@ onMounted(load)
 }
 
 .hero-action.primary:hover {
-  background: #fff;
+  background: #ffffff;
 }
 
 .gpa-panel {
@@ -278,12 +278,12 @@ onMounted(load)
   padding: 19px 20px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 18px;
-  background: rgba(12, 22, 52, 0.32);
+  background: rgba(24, 24, 24, 0.32);
   backdrop-filter: blur(8px);
 }
 
 .gpa-label {
-  color: #b9c6e5;
+  color: #c6c6c6;
   font-size: 11px;
 }
 
@@ -308,7 +308,7 @@ onMounted(load)
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #7b9cff, #8ee7dd);
+  background: linear-gradient(90deg, #a0a0a0, #d7d7d7);
 }
 
 .gpa-foot {
@@ -316,7 +316,7 @@ onMounted(load)
   justify-content: space-between;
   gap: 8px;
   margin-top: 11px;
-  color: #aebee0;
+  color: #bebebe;
   font-size: 10px;
 }
 
@@ -351,18 +351,18 @@ onMounted(load)
   gap: 5px;
   padding: 4px 8px;
   border-radius: 99px;
-  color: #0e9e8d;
+  color: #8d8d8d;
   background: var(--teal-soft);
   font-size: 10px;
   font-weight: 600;
 }
 
-.grade-excellent { color: #2f5cf6; background: #eef2ff; }
-.grade-good { color: #0e9e8d; background: #e6faf6; }
-.grade-medium { color: #c47f05; background: #fff7e5; }
-.grade-pass { color: #7c5ce4; background: #f3efff; }
-.grade-fail { color: #e23b58; background: #fff0f3; }
-.grade-none { color: #6f7c91; background: #f3f5f9; }
+.grade-excellent { color: #6c6c6c; background: #f2f2f2; }
+.grade-good { color: #8d8d8d; background: #f6f6f6; }
+.grade-medium { color: #8e8e8e; background: #f7f7f7; }
+.grade-pass { color: #747474; background: #f1f1f1; }
+.grade-fail { color: #7c7c7c; background: #f4f4f4; }
+.grade-none { color: #7b7b7b; background: #f5f5f5; }
 
 @media (max-width: 1000px) {
   .student-hero {

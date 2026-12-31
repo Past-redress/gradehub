@@ -117,7 +117,7 @@ CREATE TABLE course_offering (
     schedule VARCHAR(80),
     location VARCHAR(80),
     capacity INT NOT NULL DEFAULT 60,
-    regular_weight DECIMAL(4,2) NOT NULL DEFAULT 0.40,
+    regular_weight DECIMAL(4,2) NOT NULL DEFAULT 0.30,
     grade_status VARCHAR(20) NOT NULL DEFAULT 'DRAFT',
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT pk_course_offering PRIMARY KEY (id),

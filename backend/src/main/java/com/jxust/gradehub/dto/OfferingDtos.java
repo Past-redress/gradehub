@@ -1,8 +1,6 @@
 package com.jxust.gradehub.dto;
 
 import com.jxust.gradehub.domain.GradeStatus;
-import jakarta.validation.constraints.DecimalMax;
-import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -25,10 +23,7 @@ public final class OfferingDtos {
             @Size(max = 80, message = "上课时间过长") String schedule,
             @Size(max = 80, message = "上课地点过长") String location,
             @NotNull(message = "容量不能为空") @Min(value = 1, message = "容量至少为 1")
-            @Max(value = 500, message = "容量不能超过 500") Integer capacity,
-            @NotNull(message = "平时成绩比例不能为空")
-            @DecimalMin(value = "0.0", message = "平时成绩比例不能小于 0")
-            @DecimalMax(value = "1.0", message = "平时成绩比例不能大于 1") BigDecimal regularWeight
+            @Max(value = 500, message = "容量不能超过 500") Integer capacity
     ) {
     }
 
@@ -37,10 +32,7 @@ public final class OfferingDtos {
             @Size(max = 80, message = "上课时间过长") String schedule,
             @Size(max = 80, message = "上课地点过长") String location,
             @NotNull(message = "容量不能为空") @Min(value = 1, message = "容量至少为 1")
-            @Max(value = 500, message = "容量不能超过 500") Integer capacity,
-            @NotNull(message = "平时成绩比例不能为空")
-            @DecimalMin(value = "0.0", message = "平时成绩比例不能小于 0")
-            @DecimalMax(value = "1.0", message = "平时成绩比例不能大于 1") BigDecimal regularWeight
+            @Max(value = 500, message = "容量不能超过 500") Integer capacity
     ) {
     }
 

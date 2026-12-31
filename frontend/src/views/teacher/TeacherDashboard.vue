@@ -185,7 +185,7 @@ const scoreChart = computed(() => {
   })
 })
 const statusChart = computed(() =>
-  donutOption(dashboard.value?.statusDistribution || [], { seriesName: '教学班', colors: ['#f59e0b', '#2f5cf6', '#14b8a6'] }),
+  donutOption(dashboard.value?.statusDistribution || [], { seriesName: '教学班', colors: ['#b1b1b1', '#6c6c6c', '#a4a4a4'] }),
 )
 
 function progressWidth(item) {
@@ -224,11 +224,11 @@ onMounted(load)
   padding: 30px 34px;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  color: #fff;
+  color: #ffffff;
   background:
-    radial-gradient(circle at 80% 0%, rgba(63, 190, 172, 0.35), transparent 34%),
-    linear-gradient(120deg, #10213c 0%, #17365c 100%);
-  box-shadow: 0 22px 50px rgba(16, 37, 68, 0.23);
+    radial-gradient(circle at 80% 0%, rgba(171, 171, 171, 0.35), transparent 34%),
+    linear-gradient(120deg, #212121 0%, #353535 100%);
+  box-shadow: 0 22px 50px rgba(37, 37, 37, 0.23);
 }
 
 .hero-grid {
@@ -238,7 +238,7 @@ onMounted(load)
   background-image: linear-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.25) 1px, transparent 1px);
   background-size: 42px 42px;
-  mask-image: linear-gradient(90deg, transparent 25%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 25%, #000000 100%);
   pointer-events: none;
 }
 
@@ -254,7 +254,7 @@ onMounted(load)
   gap: 6px;
   padding: 5px 9px;
   border-radius: 99px;
-  color: #cbece6;
+  color: #e5e5e5;
   background: rgba(255, 255, 255, 0.1);
   font-size: 11px;
   font-weight: 600;
@@ -269,7 +269,7 @@ onMounted(load)
 .hero-main p {
   max-width: 620px;
   margin-top: 9px;
-  color: #b8ccdc;
+  color: #c9c9c9;
   font-size: 12.5px;
   line-height: 1.75;
 }
@@ -290,7 +290,7 @@ onMounted(load)
   padding: 0 14px;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #eef7ff;
+  color: #f6f6f6;
   background: transparent;
   font-size: 12px;
   font-weight: 600;
@@ -298,8 +298,8 @@ onMounted(load)
 }
 
 .hero-action.primary {
-  color: #0f2a42;
-  background: #d5f3ec;
+  color: #282828;
+  background: #ededed;
   border-color: transparent;
 }
 
@@ -309,7 +309,7 @@ onMounted(load)
 }
 
 .hero-action.primary:hover {
-  background: #e6fff9;
+  background: #fafafa;
 }
 
 .completion-ring {
@@ -321,7 +321,7 @@ onMounted(load)
   width: 162px;
   height: 162px;
   border-radius: 50%;
-  background: conic-gradient(#73e2d1 calc(var(--progress) * 1%), rgba(255, 255, 255, 0.15) 0);
+  background: conic-gradient(#cfcfcf calc(var(--progress) * 1%), rgba(255, 255, 255, 0.15) 0);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
 }
 
@@ -331,7 +331,7 @@ onMounted(load)
   width: 132px;
   height: 132px;
   border-radius: 50%;
-  background: #15334d;
+  background: #313131;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
 }
 
@@ -348,7 +348,7 @@ onMounted(load)
 
 .ring-inner span {
   margin-top: 5px;
-  color: #a9c3ce;
+  color: #bfbfbf;
   font-size: 10.5px;
 }
 
@@ -359,7 +359,7 @@ onMounted(load)
   padding: 16px 20px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #fff;
+  background: #ffffff;
   box-shadow: var(--shadow-sm);
 }
 
@@ -384,7 +384,7 @@ onMounted(load)
 .workflow-state,
 .workflow-stat {
   padding: 2px 16px;
-  border-left: 1px solid #eff2f8;
+  border-left: 1px solid #f2f2f2;
 }
 
 .state-count {
@@ -394,9 +394,9 @@ onMounted(load)
   line-height: 1.2;
 }
 
-.workflow-state.draft .state-count { color: #d38d06; }
+.workflow-state.draft .state-count { color: #9b9b9b; }
 .workflow-state.submitted .state-count { color: var(--primary); }
-.workflow-state.published .state-count { color: #0e9e8d; }
+.workflow-state.published .state-count { color: #8d8d8d; }
 
 .workflow-state p,
 .workflow-stat > span {
@@ -480,7 +480,7 @@ onMounted(load)
   .workflow-stat {
     padding: 12px 0 0;
     border-left: 0;
-    border-top: 1px solid #eff2f8;
+    border-top: 1px solid #f2f2f2;
   }
 }
 </style>

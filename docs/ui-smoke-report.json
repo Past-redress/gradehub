@@ -1,11 +1,25 @@
 {
-  "base": "http://127.0.0.1:5173",
+  "base": "http://127.0.0.1:8088",
   "api": "http://127.0.0.1:8080",
-  "generatedAt": "2026-12-30T16:28:31.729Z",
+  "generatedAt": "2026-12-31T02:13:15.081Z",
   "gradeOffering": {
     "id": 76,
     "status": "DRAFT",
     "course": "计算机网络"
+  },
+  "loginDemo": {
+    "found": true,
+    "options": [
+      "admin",
+      "T2023001",
+      "2024010101"
+    ],
+    "selected": "admin",
+    "filled": {
+      "selected": "admin",
+      "username": "admin",
+      "passwordLength": 9
+    }
   },
   "pages": [
     {
@@ -109,7 +123,7 @@
       "label": "管理员-教学班管理",
       "route": "/admin/offerings",
       "title": "教学班管理",
-      "textLength": 14756,
+      "textLength": 14750,
       "sidebar": [
         "数据总览",
         "学生管理",
@@ -181,7 +195,7 @@
       "label": "管理员-教学质量分析",
       "route": "/admin/analytics",
       "title": "教学质量分析",
-      "textLength": 3784,
+      "textLength": 3771,
       "sidebar": [
         "数据总览",
         "学生管理",
@@ -223,7 +237,7 @@
       "label": "教师-我的教学班",
       "route": "/teacher/offerings",
       "title": "我的教学班",
-      "textLength": 1760,
+      "textLength": 1805,
       "sidebar": [
         "教学工作台",
         "我的教学班"
@@ -297,7 +311,7 @@
       "label": "学生-学业分析",
       "route": "/student/analytics",
       "title": "学业分析",
-      "textLength": 955,
+      "textLength": 951,
       "sidebar": [
         "我的学业",
         "成绩单",

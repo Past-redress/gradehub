@@ -7,17 +7,18 @@ public final class GradeCalculator {
 
     private static final BigDecimal PASS_SCORE = new BigDecimal("60");
     private static final BigDecimal ONE = BigDecimal.ONE;
+    public static final BigDecimal REGULAR_WEIGHT = new BigDecimal("0.30");
+    private static final BigDecimal MAX_GRADE_POINT = new BigDecimal("5.00");
 
     private GradeCalculator() {
     }
 
-    public static BigDecimal calculateFinal(BigDecimal regularScore, BigDecimal examScore, BigDecimal regularWeight) {
+    public static BigDecimal calculateFinal(BigDecimal regularScore, BigDecimal examScore) {
         if (regularScore == null || examScore == null) {
             return null;
         }
-        BigDecimal weight = regularWeight == null ? new BigDecimal("0.40") : regularWeight;
-        return regularScore.multiply(weight)
-                .add(examScore.multiply(ONE.subtract(weight)))
+        return regularScore.multiply(REGULAR_WEIGHT)
+                .add(examScore.multiply(ONE.subtract(REGULAR_WEIGHT)))
                 .setScale(1, RoundingMode.HALF_UP);
     }
 
@@ -25,30 +26,14 @@ public final class GradeCalculator {
         if (finalScore == null) {
             return null;
         }
-        double score = finalScore.doubleValue();
-        double point;
-        if (score >= 90) {
-            point = 4.0;
-        } else if (score >= 85) {
-            point = 3.7;
-        } else if (score >= 82) {
-            point = 3.3;
-        } else if (score >= 78) {
-            point = 3.0;
-        } else if (score >= 75) {
-            point = 2.7;
-        } else if (score >= 72) {
-            point = 2.3;
-        } else if (score >= 68) {
-            point = 2.0;
-        } else if (score >= 64) {
-            point = 1.5;
-        } else if (score >= 60) {
-            point = 1.0;
-        } else {
-            point = 0.0;
+        if (finalScore.compareTo(PASS_SCORE) < 0) {
+            return BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
         }
-        return BigDecimal.valueOf(point).setScale(2, RoundingMode.HALF_UP);
+        BigDecimal point = ONE.add(finalScore.subtract(PASS_SCORE).multiply(new BigDecimal("0.1")));
+        if (point.compareTo(MAX_GRADE_POINT) > 0) {
+            point = MAX_GRADE_POINT;
+        }
+        return point.setScale(2, RoundingMode.HALF_UP);
     }
 
     public static String letterGrade(BigDecimal finalScore) {

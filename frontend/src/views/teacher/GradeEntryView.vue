@@ -265,7 +265,7 @@ const dialog = reactive({ open: false, title: '提交成绩', message: '', confi
 const dialogLoading = ref(false)
 
 const canEdit = computed(() => sheet.value?.offering?.gradeStatus === 'DRAFT')
-const weightPercent = computed(() => Math.round(Number(sheet.value?.offering?.regularWeight || 0.4) * 100))
+const weightPercent = 30
 
 const statusNote = computed(() => {
   const status = sheet.value?.offering?.gradeStatus
@@ -309,25 +309,16 @@ function previewFinal(row) {
   const regular = parseScore(row.regularScore)
   const exam = parseScore(row.examScore)
   if (regular === null || exam === null || Number.isNaN(regular) || Number.isNaN(exam)) return null
-  const weight = Number(sheet.value?.offering?.regularWeight || 0.4)
-  const value = regular * weight + exam * (1 - weight)
+  const value = regular * 0.3 + exam * 0.7
   return Math.round((value + Number.EPSILON) * 10) / 10
 }
 
 function previewPoint(row) {
   const score = previewFinal(row)
   if (score === null) return null
-  let point = 0
-  if (score >= 90) point = 4
-  else if (score >= 85) point = 3.7
-  else if (score >= 82) point = 3.3
-  else if (score >= 78) point = 3
-  else if (score >= 75) point = 2.7
-  else if (score >= 72) point = 2.3
-  else if (score >= 68) point = 2
-  else if (score >= 64) point = 1.5
-  else if (score >= 60) point = 1
-  return point
+  const tenths = Math.round(score * 10)
+  if (tenths < 600) return 0
+  return Math.min(5, (100 + (tenths - 600)) / 100)
 }
 
 function previewLetter(row) {
@@ -512,7 +503,7 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #5b6a82;
+  color: #696969;
   font-size: 12px;
   font-weight: 600;
 }
@@ -528,8 +519,8 @@ onBeforeUnmount(() => {
   margin-bottom: 16px;
   padding: 24px;
   background:
-    radial-gradient(circle at 87% 20%, rgba(47, 92, 246, 0.09), transparent 30%),
-    linear-gradient(135deg, #ffffff 0%, #f7faff 100%);
+    radial-gradient(circle at 87% 20%, rgba(108, 108, 108, 0.09), transparent 30%),
+    linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
 }
 
 .hero-tags {
@@ -552,16 +543,16 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 6px;
   margin: 0;
-  color: #63718a;
+  color: #707070;
   font-size: 12px;
 }
 
 .hero-class svg {
-  color: #7d8ba1;
+  color: #8a8a8a;
 }
 
 .dot {
-  color: #c0c9d8;
+  color: #c8c8c8;
 }
 
 .hero-meta {
@@ -580,7 +571,7 @@ onBeforeUnmount(() => {
 }
 
 .hero-meta svg {
-  color: #8e9bb0;
+  color: #9a9a9a;
 }
 
 .hero-stamp {
@@ -595,8 +586,8 @@ onBeforeUnmount(() => {
   width: 122px;
   height: 122px;
   border-radius: 50%;
-  background: conic-gradient(var(--primary) calc(var(--progress) * 1%), #e7edf9 0);
-  box-shadow: 0 12px 28px rgba(47, 92, 246, 0.12);
+  background: conic-gradient(var(--primary) calc(var(--progress) * 1%), #ededed 0);
+  box-shadow: 0 12px 28px rgba(108, 108, 108, 0.12);
 }
 
 .stamp-inner {
@@ -605,7 +596,7 @@ onBeforeUnmount(() => {
   width: 98px;
   height: 98px;
   border-radius: 50%;
-  background: #fff;
+  background: #ffffff;
 }
 
 .stamp-inner strong {
@@ -647,8 +638,8 @@ onBeforeUnmount(() => {
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  color: #3152d8;
-  background: #e9efff;
+  color: #606060;
+  background: #efefef;
 }
 
 .summary-intro h3 {
@@ -672,7 +663,7 @@ onBeforeUnmount(() => {
 
 .summary-grid > div {
   padding: 2px 16px;
-  border-left: 1px solid #edf0f6;
+  border-left: 1px solid #f0f0f0;
 }
 
 .summary-grid span {
@@ -690,7 +681,7 @@ onBeforeUnmount(() => {
 }
 
 .summary-grid strong.warning {
-  color: #c62944;
+  color: #696969;
 }
 
 .grade-panel {
@@ -719,13 +710,13 @@ onBeforeUnmount(() => {
 }
 
 .dirty-badge {
-  color: #a96900;
-  background: #fff6e3;
+  color: #777777;
+  background: #f7f7f7;
 }
 
 .saved-badge {
-  color: #0b7d6e;
-  background: #e9faf6;
+  color: #6f6f6f;
+  background: #f6f6f6;
 }
 
 .status-banner {
@@ -735,17 +726,17 @@ onBeforeUnmount(() => {
   margin-bottom: 14px;
   padding: 11px 13px;
   border-radius: 10px;
-  color: #3152d8;
-  background: #edf2ff;
-  border: 1px solid #dbe5ff;
+  color: #606060;
+  background: #f2f2f2;
+  border: 1px solid #e5e5e5;
   font-size: 11.5px;
   line-height: 1.6;
 }
 
 .status-banner.published {
-  color: #0b7d6e;
-  background: #e9faf6;
-  border-color: #c9f0e8;
+  color: #6f6f6f;
+  background: #f6f6f6;
+  border-color: #e8e8e8;
 }
 
 .status-banner svg {
@@ -756,7 +747,7 @@ onBeforeUnmount(() => {
 .grade-table-wrap {
   max-height: 560px;
   overflow: auto;
-  border: 1px solid #edf1f7;
+  border: 1px solid #f1f1f1;
   border-radius: 12px;
 }
 
@@ -785,10 +776,10 @@ onBeforeUnmount(() => {
   width: 92px;
   height: 34px;
   padding: 0 10px;
-  border: 1px solid #dfe5ef;
+  border: 1px solid #e4e4e4;
   border-radius: 8px;
   color: var(--ink);
-  background: #fff;
+  background: #ffffff;
   font-size: 12.5px;
   font-weight: 620;
   font-variant-numeric: tabular-nums;
@@ -798,27 +789,27 @@ onBeforeUnmount(() => {
 .score-input:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(47, 92, 246, 0.1);
+  box-shadow: 0 0 0 3px rgba(108, 108, 108, 0.1);
 }
 
 .score-input.invalid {
-  border-color: #e2526c;
-  background: #fff7f8;
+  border-color: #858585;
+  background: #f9f9f9;
 }
 
 .score-input:disabled {
-  color: #7d8ba0;
-  background: #f7f9fc;
+  color: #8a8a8a;
+  background: #f9f9f9;
 }
 
 .final-preview {
-  color: #2344c7;
+  color: #535353;
   font-weight: 720;
   font-variant-numeric: tabular-nums;
 }
 
 .final-preview.empty {
-  color: #b5bfce;
+  color: #bebebe;
 }
 
 .remark-col {
@@ -829,17 +820,17 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 34px;
   padding: 0 9px;
-  border: 1px solid #dfe5ef;
+  border: 1px solid #e4e4e4;
   border-radius: 8px;
-  color: #52617b;
-  background: #fff;
+  color: #606060;
+  background: #ffffff;
   font-size: 11.5px;
 }
 
 .remark-input:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(47, 92, 246, 0.1);
+  box-shadow: 0 0 0 3px rgba(108, 108, 108, 0.1);
 }
 
 .remark-text {

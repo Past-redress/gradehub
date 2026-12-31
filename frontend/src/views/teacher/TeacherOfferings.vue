@@ -99,7 +99,7 @@
 
         <div class="card-footer">
           <span class="finish-note">
-            <Clock3 :size="14" />平时占比 {{ Math.round(Number(item.regularWeight) * 100) }}%
+            <Clock3 :size="14" />平时30% · 期末70%
           </span>
           <button class="btn btn-primary btn-sm" type="button" @click="openGrade(item)">
             <ClipboardPenLine :size="15" />{{ item.gradeStatus === 'DRAFT' ? '录入成绩' : '查看成绩' }}
@@ -218,7 +218,7 @@ onMounted(loadOfferings)
   padding: 4px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #fff;
+  background: #ffffff;
   box-shadow: var(--shadow-sm);
 }
 
@@ -243,24 +243,24 @@ onMounted(loadOfferings)
   height: 19px;
   padding: 0 5px;
   border-radius: 7px;
-  color: #738097;
-  background: #f1f4fa;
+  color: #7f7f7f;
+  background: #f4f4f4;
   font-size: 10px;
 }
 
 .status-tab:hover {
   color: var(--ink);
-  background: #f6f8fd;
+  background: #f8f8f8;
 }
 
 .status-tab.active {
-  color: #fff;
+  color: #ffffff;
   background: var(--primary);
-  box-shadow: 0 6px 14px rgba(47, 92, 246, 0.2);
+  box-shadow: 0 6px 14px rgba(108, 108, 108, 0.2);
 }
 
 .status-tab.active span {
-  color: #fff;
+  color: #ffffff;
   background: rgba(255, 255, 255, 0.22);
 }
 
@@ -292,7 +292,7 @@ onMounted(loadOfferings)
   padding: 20px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #fff;
+  background: #ffffff;
   box-shadow: var(--shadow-sm);
   position: relative;
   overflow: hidden;
@@ -308,15 +308,15 @@ onMounted(loadOfferings)
 }
 
 .offering-card.draft::before {
-  background: #f0a020;
+  background: #b1b1b1;
 }
 
 .offering-card.submitted::before {
-  background: #3d6cf6;
+  background: #777777;
 }
 
 .offering-card.published::before {
-  background: #10a794;
+  background: #959595;
 }
 
 .offering-card:hover {
@@ -354,7 +354,7 @@ onMounted(loadOfferings)
   align-items: center;
   gap: 6px;
   margin: 0;
-  color: #69778e;
+  color: #767676;
   font-size: 11.5px;
 }
 
@@ -365,8 +365,8 @@ onMounted(loadOfferings)
   margin-top: 16px;
   padding: 14px;
   border-radius: 12px;
-  background: #f8fafe;
-  border: 1px solid #eef2f9;
+  background: #fafafa;
+  border: 1px solid #f2f2f2;
 }
 
 .info-grid span {
@@ -377,7 +377,7 @@ onMounted(loadOfferings)
 }
 
 .info-grid strong {
-  color: #324158;
+  color: #404040;
   font-size: 11.5px;
   font-weight: 620;
   line-height: 1.45;
@@ -386,7 +386,7 @@ onMounted(loadOfferings)
 .progress-block {
   margin-top: 16px;
   padding-top: 14px;
-  border-top: 1px dashed #e8edf5;
+  border-top: 1px dashed #ededed;
 }
 
 .progress-head,
@@ -400,7 +400,7 @@ onMounted(loadOfferings)
 }
 
 .progress-head strong {
-  color: #3c4c65;
+  color: #4b4b4b;
   font-weight: 650;
 }
 
@@ -408,7 +408,7 @@ onMounted(loadOfferings)
   height: 7px;
   margin: 8px 0 8px;
   border-radius: 99px;
-  background: #eef2f8;
+  background: #f2f2f2;
   overflow: hidden;
 }
 
@@ -416,23 +416,23 @@ onMounted(loadOfferings)
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #3c6bff, #80b6ff);
+  background: linear-gradient(90deg, #787878, #b3b3b3);
   transition: width 0.35s ease;
 }
 
 .draft .progress-track span {
-  background: linear-gradient(90deg, #f0a020, #ffce6a);
+  background: linear-gradient(90deg, #b1b1b1, #d5d5d5);
 }
 
 .published .progress-track span {
-  background: linear-gradient(90deg, #0f9f8c, #69e0d1);
+  background: linear-gradient(90deg, #8d8d8d, #cdcdcd);
 }
 
 .done-text {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: #0a8877;
+  color: #797979;
 }
 
 .card-footer {

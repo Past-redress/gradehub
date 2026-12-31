@@ -118,7 +118,7 @@ public class GradeService {
         enrollment.setExamScore(exam);
         enrollment.setRemark(remark == null || remark.isBlank() ? null : remark.trim());
         if (regular != null && exam != null) {
-            BigDecimal finalScore = GradeCalculator.calculateFinal(regular, exam, offering.getRegularWeight());
+            BigDecimal finalScore = GradeCalculator.calculateFinal(regular, exam);
             enrollment.setFinalScore(finalScore);
             enrollment.setGradePoint(GradeCalculator.gradePoint(finalScore));
             enrollment.setLetterGrade(GradeCalculator.letterGrade(finalScore));

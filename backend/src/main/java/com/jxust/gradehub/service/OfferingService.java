@@ -115,7 +115,6 @@ public class OfferingService {
                 .orElseThrow(() -> new BusinessException("授课班级不存在"));
         String semester = request.semester().trim();
         validateSemester(semester);
-        validateWeight(request.regularWeight());
         if (offeringRepository.existsByCourseIdAndClassGroupIdAndSemester(
                 course.getId(), classGroup.getId(), semester)) {
             throw new BusinessException("该班级在此学期已存在同一课程的教学班");
@@ -129,7 +128,7 @@ public class OfferingService {
         offering.setSchedule(normalize(request.schedule()));
         offering.setLocation(normalize(request.location()));
         offering.setCapacity(request.capacity());
-        offering.setRegularWeight(request.regularWeight());
+        offering.setRegularWeight(GradeCalculator.REGULAR_WEIGHT);
         offering.setGradeStatus(GradeStatus.DRAFT);
         offeringRepository.save(offering);
         syncStudentsInternal(offering);
@@ -145,7 +144,6 @@ public class OfferingService {
         }
         Teacher teacher = teacherRepository.findById(request.teacherId())
                 .orElseThrow(() -> new BusinessException("授课教师不存在"));
-        validateWeight(request.regularWeight());
         long rosterSize = enrollmentRepository.countByOfferingId(id);
         if (request.capacity() < rosterSize) {
             throw new BusinessException("容量不能小于当前选课人数（" + rosterSize + "）");
@@ -155,11 +153,11 @@ public class OfferingService {
         offering.setSchedule(normalize(request.schedule()));
         offering.setLocation(normalize(request.location()));
         offering.setCapacity(request.capacity());
-        offering.setRegularWeight(request.regularWeight());
-        if (oldWeight.compareTo(request.regularWeight()) != 0) {
+        offering.setRegularWeight(GradeCalculator.REGULAR_WEIGHT);
+        if (!GradeCalculator.REGULAR_WEIGHT.equals(oldWeight)) {
             List<Enrollment> enrollments = enrollmentRepository.findByOfferingIdOrderByStudentStudentNoAsc(id);
             for (Enrollment enrollment : enrollments) {
-                recalculate(enrollment, request.regularWeight());
+                recalculate(enrollment);
             }
         }
         return toView(offering);
@@ -213,10 +211,10 @@ public class OfferingService {
         return toAdd.size();
     }
 
-    private static void recalculate(Enrollment enrollment, BigDecimal regularWeight) {
+    private static void recalculate(Enrollment enrollment) {
         if (enrollment.getRegularScore() != null && enrollment.getExamScore() != null) {
             BigDecimal finalScore = GradeCalculator.calculateFinal(
-                    enrollment.getRegularScore(), enrollment.getExamScore(), regularWeight);
+                    enrollment.getRegularScore(), enrollment.getExamScore());
             enrollment.setFinalScore(finalScore);
             enrollment.setGradePoint(GradeCalculator.gradePoint(finalScore));
             enrollment.setLetterGrade(GradeCalculator.letterGrade(finalScore));
@@ -249,12 +247,6 @@ public class OfferingService {
     private static void validateSemester(String semester) {
         if (!SEMESTER_PATTERN.matcher(semester).matches()) {
             throw new BusinessException("学期格式应为 2026-2027-1");
-        }
-    }
-
-    private static void validateWeight(BigDecimal weight) {
-        if (weight == null || weight.compareTo(BigDecimal.ZERO) < 0 || weight.compareTo(BigDecimal.ONE) > 0) {
-            throw new BusinessException("平时成绩比例需在 0 到 1 之间");
         }
     }
 

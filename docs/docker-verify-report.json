@@ -22,9 +22,9 @@
       "courseCount": 24,
       "offeringCount": 108,
       "publishedRecordCount": 840,
-      "failCount": 38,
-      "averageScore": 72.9,
-      "passRate": 95.5
+      "failCount": 44,
+      "averageScore": 72.5,
+      "passRate": 94.8
     },
     "offeringNames": [
       "Web应用开发",
@@ -49,7 +49,7 @@
       "status": 200,
       "realName": "孙博文",
       "publishedCourseCount": 7,
-      "gpa": 2.15
+      "gpa": 2.11
     },
     "transcript": {
       "status": 200,

@@ -433,8 +433,8 @@ onMounted(async () => {
 .page-topline .meta code {
   padding: 2px 6px;
   border-radius: 5px;
-  color: #3658d8;
-  background: #eef2ff;
+  color: #646464;
+  background: #f2f2f2;
   font-size: 11px;
 }
 
@@ -446,7 +446,7 @@ onMounted(async () => {
   padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #fbfcfe;
+  background: #fcfcfc;
 }
 
 .switch-line strong {
@@ -478,7 +478,7 @@ onMounted(async () => {
   position: absolute;
   inset: 0;
   border-radius: 99px;
-  background: #d7deea;
+  background: #dddddd;
   transition: 0.2s ease;
 }
 
@@ -490,8 +490,8 @@ onMounted(async () => {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.18);
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(23, 23, 23, 0.18);
   transition: 0.2s ease;
 }
 

@@ -1,9 +1,10 @@
 import json
+import os
 import sys
 import urllib.error
 import urllib.request
 
-BASE = "http://127.0.0.1:8088"
+BASE = os.environ.get("VERIFY_BASE_URL", "http://127.0.0.1:8088")
 
 
 def request(method, path, payload=None, token=None):

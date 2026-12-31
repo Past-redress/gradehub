@@ -245,6 +245,22 @@ async function main() {
   await goto('/login')
   await screenshot('01-login')
 
+  const loginDemo = await evaluate(`(() => {
+    const select = document.querySelector('select[aria-label="选择演示账号"]')
+    if (!select) return { found: false }
+    const options = [...select.options].filter((option) => option.value).map((option) => option.value)
+    select.value = 'admin'
+    select.dispatchEvent(new Event('change', { bubbles: true }))
+    return { found: true, options, selected: select.value }
+  })()`)
+  await sleep(200)
+  const demoFilled = await evaluate(`(() => ({
+    selected: document.querySelector('select[aria-label="选择演示账号"]')?.value || '',
+    username: document.querySelector('input[autocomplete="username"]')?.value || '',
+    passwordLength: (document.querySelector('input[autocomplete="current-password"]')?.value || '').length,
+  }))()`)
+  loginDemo.filled = demoFilled
+
   // 管理员
   await login('admin', 'Admin@123', '/admin/dashboard')
   await recordPage('管理员-数据总览', '/admin/dashboard', '02-admin-dashboard', ['.stats-grid', '.panel'])
@@ -301,13 +317,14 @@ async function main() {
     api: API,
     generatedAt: new Date().toISOString(),
     gradeOffering,
+    loginDemo,
     pages,
     mobileLayout,
     errors,
     badResponses,
   }
   fs.writeFileSync(REPORT_PATH, JSON.stringify(report, null, 2))
-  console.log(JSON.stringify({ pages: pages.length, gradeOffering, errors, badResponses, screenshots: pages.map((item) => item.screenshot.file) }, null, 2))
+  console.log(JSON.stringify({ pages: pages.length, gradeOffering, loginDemo, errors, badResponses, screenshots: pages.map((item) => item.screenshot.file) }, null, 2))
   await cdp.call('Browser.close')
   await sleep(800)
 }

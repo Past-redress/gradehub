@@ -280,7 +280,7 @@ onMounted(loadMajors)
   padding: 20px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #fff;
+  background: #ffffff;
   box-shadow: var(--shadow-sm);
   transition: 0.2s ease;
 }
@@ -338,7 +338,7 @@ onMounted(loadMajors)
   height: 39px;
   margin-top: 11px;
   overflow: hidden;
-  color: #65728a;
+  color: #717171;
   font-size: 11.5px;
   line-height: 1.7;
   -webkit-line-clamp: 2;
@@ -351,7 +351,7 @@ onMounted(loadMajors)
   gap: 10px;
   margin-top: 16px;
   padding-top: 14px;
-  border-top: 1px solid #eff2f8;
+  border-top: 1px solid #f2f2f2;
 }
 
 .major-stats div {

@@ -71,7 +71,7 @@
               <h3 class="panel-title">绩点分布</h3>
               <p class="panel-sub">总评成绩换算后的绩点段记录数量</p>
             </div>
-            <span class="soft-chip teal">满分 4.0</span>
+            <span class="soft-chip teal">满分 5.0</span>
           </div>
           <BaseChart :option="pointOption" :height="300" />
         </article>
@@ -279,7 +279,7 @@ const scoreOption = computed(() => {
   const items = analytics.value?.scoreDistribution || []
   return barOption(items, {
     seriesName: '成绩记录数',
-    colorList: items.map((item) => BAND_COLORS[item.name] || '#2f5cf6'),
+    colorList: items.map((item) => BAND_COLORS[item.name] || '#6c6c6c'),
   })
 })
 
@@ -288,7 +288,7 @@ const pointOption = computed(() => {
   return barOption(items, {
     horizontal: true,
     seriesName: '成绩记录数',
-    color: '#14b8a6',
+    color: '#a4a4a4',
   })
 })
 
@@ -380,12 +380,12 @@ onMounted(loadAnalytics)
 }
 
 .fail-count {
-  color: #c62944;
+  color: #696969;
   font-weight: 700;
 }
 
 .low-gpa {
-  color: #c62944;
+  color: #696969;
 }
 
 .small {

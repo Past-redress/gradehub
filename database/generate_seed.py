@@ -138,21 +138,18 @@ def one(value: float) -> Decimal:
     return Decimal(str(round(value, 1))).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
 
 
-def calc_final(regular: Decimal, exam: Decimal, weight: str) -> Decimal:
-    return (regular * Decimal(weight) + exam * (Decimal("1") - Decimal(weight))).quantize(
+def calc_final(regular: Decimal, exam: Decimal) -> Decimal:
+    weight = Decimal("0.30")
+    return (regular * weight + exam * (Decimal("1") - weight)).quantize(
         Decimal("0.1"), rounding=ROUND_HALF_UP
     )
 
 
 def grade_point(final: Decimal) -> str:
-    score = float(final)
-    for threshold, point in [
-        (90, "4.00"), (85, "3.70"), (82, "3.30"), (78, "3.00"), (75, "2.70"),
-        (72, "2.30"), (68, "2.00"), (64, "1.50"), (60, "1.00"),
-    ]:
-        if score >= threshold:
-            return point
-    return "0.00"
+    if final < Decimal("60"):
+        return "0.00"
+    point = Decimal("1") + (final - Decimal("60")) * Decimal("0.1")
+    return str(point.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
 
 
 def letter_grade(final: Decimal) -> str:
@@ -290,7 +287,7 @@ def main() -> None:
             for slot, course_id in enumerate(PACKS[class_info["major_code"]][semester]):
                 offering_id += 1
                 course = COURSE_BY_ID[course_id]
-                weight = "0.50" if course[3] == "实践" else "0.40"
+                weight = "0.30"
                 major_offset = (class_info["major_id"] - 1) * 4
                 teacher_id = major_offset + ((course_id - 1) % 4) + 1
                 if term_idx < 2:
@@ -327,7 +324,7 @@ def main() -> None:
                     if status == "DRAFT":
                         has_regular = idx < 8
                         has_exam = idx < 6
-                    final = calc_final(regular, exam, weight) if has_regular and has_exam else None
+                    final = calc_final(regular, exam) if has_regular and has_exam else None
                     gp = grade_point(final) if final is not None else None
                     letter = letter_grade(final) if final is not None else None
                     if final is not None:

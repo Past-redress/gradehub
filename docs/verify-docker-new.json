@@ -1,0 +1,68 @@
+{
+  "frontend": {
+    "/": {
+      "status": 200,
+      "isHtml": true
+    },
+    "/admin/students": {
+      "status": 200,
+      "isHtml": true
+    }
+  },
+  "admin": {
+    "login": {
+      "username": "admin",
+      "realName": "系统管理员",
+      "role": "ADMIN"
+    },
+    "dashboard": {
+      "status": 200,
+      "studentCount": 120,
+      "teacherCount": 16,
+      "courseCount": 24,
+      "offeringCount": 108,
+      "publishedRecordCount": 840,
+      "failCount": 44,
+      "averageScore": 72.5,
+      "passRate": 94.8
+    },
+    "offeringNames": [
+      "Web应用开发",
+      "云原生与容器技术",
+      "人工智能导论",
+      "信息安全基础"
+    ],
+    "offeringTotal": 108,
+    "offeringStatusCounts": {
+      "DRAFT": 12,
+      "PUBLISHED": 84,
+      "SUBMITTED": 12
+    }
+  },
+  "student": {
+    "login": {
+      "username": "2024010101",
+      "realName": "孙博文",
+      "role": "STUDENT"
+    },
+    "dashboard": {
+      "status": 200,
+      "realName": "孙博文",
+      "publishedCourseCount": 7,
+      "gpa": 2.11
+    },
+    "transcript": {
+      "status": 200,
+      "courseCount": 7,
+      "records": 7,
+      "firstCourseName": "编译原理"
+    }
+  },
+  "errors": [
+    {
+      "path": "/api/not-exists",
+      "status": 404,
+      "message": "接口不存在"
+    }
+  ]
+}

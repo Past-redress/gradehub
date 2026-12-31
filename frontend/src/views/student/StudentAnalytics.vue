@@ -48,7 +48,7 @@
             </div>
           </div>
           <div class="gpa-foot">
-            <span>满分 4.0</span>
+            <span>满分 5.0</span>
             <span>{{ gpaStanding }}</span>
           </div>
         </div>
@@ -64,7 +64,7 @@
               <h3 class="panel-title">学期绩点趋势</h3>
               <p class="panel-sub">按学期加权计算，观察学习状态的变化轨迹</p>
             </div>
-            <span class="soft-chip blue">GPA / 4.0</span>
+            <span class="soft-chip blue">GPA / 5.0</span>
           </div>
           <div class="panel-body">
             <BaseChart v-if="trendItems.length" :option="trendOption" :height="300" />
@@ -211,7 +211,7 @@ const distributionItems = computed(() =>
 const hasRecords = computed(() => Number(summary.value.courseCount || 0) > 0)
 
 const trendOption = computed(() =>
-  lineOption(trendItems.value, { seriesName: '学期绩点', yMin: 0, yMax: 4 }),
+  lineOption(trendItems.value, { seriesName: '学期绩点', yMin: 0, yMax: 5 }),
 )
 const distributionOption = computed(() =>
   donutOption(distributionItems.value, {
@@ -222,7 +222,7 @@ const distributionOption = computed(() =>
 const ringPercent = computed(() => {
   const gpa = Number(summary.value.gpa || 0)
   if (Number.isNaN(gpa)) return 0
-  return Math.max(0, Math.min(100, Math.round((gpa / 4) * 100)))
+  return Math.max(0, Math.min(100, Math.round((gpa / 5) * 100)))
 })
 
 const strongest = computed(() => topCourses.value[0] || null)
@@ -311,12 +311,12 @@ onMounted(load)
   padding: 28px 32px;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  color: #fff;
+  color: #ffffff;
   background:
-    radial-gradient(circle at 80% 15%, rgba(98, 196, 255, 0.25), transparent 30%),
-    radial-gradient(circle at 17% 125%, rgba(55, 210, 185, 0.24), transparent 34%),
-    linear-gradient(118deg, #101d3a 0%, #203668 100%);
-  box-shadow: 0 22px 52px rgba(22, 37, 86, 0.22);
+    radial-gradient(circle at 80% 15%, rgba(186, 186, 186, 0.25), transparent 30%),
+    radial-gradient(circle at 17% 125%, rgba(188, 188, 188, 0.24), transparent 34%),
+    linear-gradient(118deg, #1e1e1e 0%, #383838 100%);
+  box-shadow: 0 22px 52px rgba(40, 40, 40, 0.22);
 }
 
 .hero-copy {
@@ -331,7 +331,7 @@ onMounted(load)
   gap: 6px;
   padding: 5px 9px;
   border-radius: 99px;
-  color: #dceaff;
+  color: #e9e9e9;
   background: rgba(255, 255, 255, 0.1);
   font-size: 10.5px;
   font-weight: 600;
@@ -348,7 +348,7 @@ onMounted(load)
 .hero-copy > p {
   margin: 0;
   max-width: 760px;
-  color: #b9c8e5;
+  color: #c7c7c7;
   font-size: 11.5px;
   line-height: 1.7;
 }
@@ -371,19 +371,19 @@ onMounted(load)
 .hero-metrics span {
   display: block;
   margin-bottom: 3px;
-  color: #a8badb;
+  color: #b9b9b9;
   font-size: 9.5px;
 }
 
 .hero-metrics strong {
-  color: #fff;
+  color: #ffffff;
   font-size: 16px;
   font-weight: 680;
   font-variant-numeric: tabular-nums;
 }
 
 .hero-metrics strong small {
-  color: #a8badb;
+  color: #b9b9b9;
   font-size: 10px;
   font-weight: 500;
 }
@@ -403,8 +403,8 @@ onMounted(load)
   min-height: 36px;
   padding: 0 13px;
   border-radius: 9px;
-  color: #223463;
-  background: #edf2ff;
+  color: #363636;
+  background: #f2f2f2;
   font-size: 11px;
   font-weight: 650;
   transition: 0.18s ease;
@@ -412,11 +412,11 @@ onMounted(load)
 
 .hero-action:hover {
   transform: translateY(-1px);
-  background: #fff;
+  background: #ffffff;
 }
 
 .hero-note {
-  color: #8fa7cc;
+  color: #a5a5a5;
   font-size: 9.5px;
 }
 
@@ -436,8 +436,8 @@ onMounted(load)
   height: 184px;
   padding: 10px;
   border-radius: 50%;
-  background: conic-gradient(#72dfd1 calc(var(--ring) * 1%), rgba(255, 255, 255, 0.13) 0);
-  box-shadow: 0 22px 48px rgba(5, 16, 40, 0.28);
+  background: conic-gradient(#cdcdcd calc(var(--ring) * 1%), rgba(255, 255, 255, 0.13) 0);
+  box-shadow: 0 22px 48px rgba(17, 17, 17, 0.28);
 }
 
 .gpa-ring-inner {
@@ -446,7 +446,7 @@ onMounted(load)
   height: 100%;
   place-content: center;
   border-radius: 50%;
-  background: #142544;
+  background: #252525;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
   text-align: center;
 }
@@ -460,7 +460,7 @@ onMounted(load)
 
 .gpa-ring-inner span {
   margin-top: 7px;
-  color: #a8badb;
+  color: #b9b9b9;
   font-size: 9.5px;
 }
 
@@ -468,7 +468,7 @@ onMounted(load)
   display: flex;
   justify-content: space-between;
   width: 184px;
-  color: #9fb5d8;
+  color: #b4b4b4;
   font-size: 9.5px;
 }
 
@@ -526,9 +526,9 @@ onMounted(load)
 
 .category-card {
   padding: 15px 15px 13px;
-  border: 1px solid #e7edf7;
+  border: 1px solid #ececec;
   border-radius: 13px;
-  background: #fff;
+  background: #ffffff;
 }
 
 .category-head {
@@ -576,7 +576,7 @@ onMounted(load)
   height: 6px;
   margin-top: 12px;
   border-radius: 99px;
-  background: #eef2f8;
+  background: #f2f2f2;
   overflow: hidden;
 }
 
@@ -584,7 +584,7 @@ onMounted(load)
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #8992a5, #b5bdcb);
+  background: linear-gradient(90deg, #929292, #bcbcbc);
   transition: width 0.35s ease;
 }
 
@@ -593,17 +593,17 @@ onMounted(load)
   justify-content: space-between;
   gap: 10px;
   margin-top: 9px;
-  color: #7e8a9e;
+  color: #898989;
   font-size: 10px;
 }
 
-.category-card.blue .category-name { color: #3152d8; background: #eef2ff; }
-.category-card.blue .category-bar span { background: linear-gradient(90deg, #2f5cf6, #7e9aff); }
-.category-card.violet .category-name { color: #7c5ce4; background: #f3efff; }
-.category-card.violet .category-bar span { background: linear-gradient(90deg, #8b5cf6, #bba4ff); }
-.category-card.teal .category-name { color: #0e9e8d; background: #e6faf6; }
-.category-card.teal .category-bar span { background: linear-gradient(90deg, #14b8a6, #74ded2); }
-.category-card.slate .category-name { color: #62708a; background: #f1f4f9; }
+.category-card.blue .category-name { color: #606060; background: #f2f2f2; }
+.category-card.blue .category-bar span { background: linear-gradient(90deg, #6c6c6c, #9f9f9f); }
+.category-card.violet .category-name { color: #747474; background: #f1f1f1; }
+.category-card.violet .category-bar span { background: linear-gradient(90deg, #7b7b7b, #b2b2b2); }
+.category-card.teal .category-name { color: #8d8d8d; background: #f6f6f6; }
+.category-card.teal .category-bar span { background: linear-gradient(90deg, #a4a4a4, #cccccc); }
+.category-card.slate .category-name { color: #6f6f6f; background: #f4f4f4; }
 
 .course-list {
   display: flex;
@@ -616,7 +616,7 @@ onMounted(load)
   align-items: center;
   gap: 11px;
   padding: 11px 4px;
-  border-bottom: 1px solid #f0f3f8;
+  border-bottom: 1px solid #f3f3f3;
 }
 
 .course-row:last-child {
@@ -630,15 +630,15 @@ onMounted(load)
   width: 24px;
   height: 24px;
   border-radius: 8px;
-  color: #0d8c7d;
-  background: #e9faf6;
+  color: #7c7c7c;
+  background: #f6f6f6;
   font-size: 10px;
   font-weight: 700;
 }
 
 .course-rank.attention {
-  color: #c07b05;
-  background: #fff6e3;
+  color: #8a8a8a;
+  background: #f7f7f7;
 }
 
 .course-main {
@@ -666,14 +666,14 @@ onMounted(load)
 }
 
 .course-result strong {
-  color: #2344c7;
+  color: #535353;
   font-size: 15px;
   font-weight: 720;
   font-variant-numeric: tabular-nums;
 }
 
 .course-result strong.danger {
-  color: #e23b58;
+  color: #7c7c7c;
 }
 
 .course-list + .empty-state,
@@ -687,12 +687,12 @@ onMounted(load)
   vertical-align: -3px;
 }
 
-.grade-excellent { color: #2f5cf6; background: #eef2ff; }
-.grade-good { color: #0e9e8d; background: #e6faf6; }
-.grade-medium { color: #c47f05; background: #fff7e5; }
-.grade-pass { color: #7c5ce4; background: #f3efff; }
-.grade-fail { color: #e23b58; background: #fff0f3; }
-.grade-none { color: #6f7c91; background: #f3f5f9; }
+.grade-excellent { color: #6c6c6c; background: #f2f2f2; }
+.grade-good { color: #8d8d8d; background: #f6f6f6; }
+.grade-medium { color: #8e8e8e; background: #f7f7f7; }
+.grade-pass { color: #747474; background: #f1f1f1; }
+.grade-fail { color: #7c7c7c; background: #f4f4f4; }
+.grade-none { color: #7b7b7b; background: #f5f5f5; }
 
 @media (max-width: 1100px) {
   .chart-grid,

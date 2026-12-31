@@ -26,7 +26,18 @@ import java.util.stream.Collectors;
 public class AnalyticsService {
 
     private static final List<String> BANDS = List.of("优秀", "良好", "中等", "及格", "不及格");
-    private static final List<String> POINTS = List.of("4.0", "3.7", "3.3", "3.0", "2.7", "2.3", "2.0", "1.5", "1.0", "0.0");
+    private static final List<PointBand> POINT_BANDS = List.of(
+            new PointBand("4.5–5.0", new BigDecimal("4.50"), new BigDecimal("5.00"), true),
+            new PointBand("4.0–4.4", new BigDecimal("4.00"), new BigDecimal("4.50"), false),
+            new PointBand("3.5–3.9", new BigDecimal("3.50"), new BigDecimal("4.00"), false),
+            new PointBand("3.0–3.4", new BigDecimal("3.00"), new BigDecimal("3.50"), false),
+            new PointBand("2.5–2.9", new BigDecimal("2.50"), new BigDecimal("3.00"), false),
+            new PointBand("2.0–2.4", new BigDecimal("2.00"), new BigDecimal("2.50"), false),
+            new PointBand("1.5–1.9", new BigDecimal("1.50"), new BigDecimal("2.00"), false),
+            new PointBand("1.0–1.4", new BigDecimal("1.00"), new BigDecimal("1.50"), false),
+            new PointBand("0.5–0.9", new BigDecimal("0.50"), new BigDecimal("1.00"), false),
+            new PointBand("0.0–0.4", new BigDecimal("0.00"), new BigDecimal("0.50"), false)
+    );
 
     private final EnrollmentRepository enrollmentRepository;
     private final StudentRepository studentRepository;
@@ -145,18 +156,31 @@ public class AnalyticsService {
 
     public List<ChartItem> pointDistribution(List<Enrollment> enrollments) {
         Map<String, Long> counts = new LinkedHashMap<>();
-        for (String point : POINTS) {
-            counts.put(point, 0L);
+        for (PointBand band : POINT_BANDS) {
+            counts.put(band.label(), 0L);
         }
         for (Enrollment enrollment : enrollments) {
-            if (enrollment.getGradePoint() != null) {
-                String key = enrollment.getGradePoint().setScale(1, RoundingMode.HALF_UP).toPlainString();
-                counts.merge(key, 1L, Long::sum);
+            BigDecimal point = enrollment.getGradePoint();
+            if (point == null) {
+                continue;
+            }
+            for (PointBand band : POINT_BANDS) {
+                if (band.contains(point)) {
+                    counts.merge(band.label(), 1L, Long::sum);
+                    break;
+                }
             }
         }
         return counts.entrySet().stream()
                 .map(e -> new ChartItem(e.getKey(), BigDecimal.valueOf(e.getValue())))
                 .toList();
+    }
+
+    private record PointBand(String label, BigDecimal lower, BigDecimal upper, boolean includeUpper) {
+        private boolean contains(BigDecimal value) {
+            return value.compareTo(lower) >= 0
+                    && (includeUpper ? value.compareTo(upper) <= 0 : value.compareTo(upper) < 0);
+        }
     }
 
     private BigDecimal average(List<Enrollment> list) {

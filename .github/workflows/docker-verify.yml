@@ -63,7 +63,9 @@ jobs:
           assert dashboard['studentCount'] == 120, dashboard
           assert dashboard['offeringCount'] == 108, dashboard
           assert dashboard['publishedRecordCount'] == 840, dashboard
-          assert dashboard['failCount'] == 38, dashboard
+          assert dashboard['failCount'] == 44, dashboard
+          assert abs(dashboard['averageScore'] - 72.5) < 0.06, dashboard
+          assert abs(dashboard['passRate'] - 94.8) < 0.06, dashboard
           print(
               'Dashboard verified:',
               dashboard['studentCount'], 'students,',
