@@ -1,6 +1,10 @@
 <template>
   <div class="login-page">
     <section class="login-visual">
+      <div class="visual-orb orb-one"></div>
+      <div class="visual-orb orb-two"></div>
+      <div class="visual-grid"></div>
+
       <div class="visual-brand">
         <div class="brand-mark light">G</div>
         <div>
@@ -9,40 +13,55 @@
         </div>
       </div>
 
-      <div class="visual-main">
-        <div class="visual-copy">
-          <span class="visual-kicker">教学运行 · 成绩管理</span>
-          <h1>规范教学运行，<br /><em>清晰记录每一份成绩。</em></h1>
-          <p>覆盖基础数据、教学班、成绩审核与学业分析，统一数据口径与操作流程。</p>
+      <div class="visual-copy">
+        <span class="visual-kicker"><Sparkles :size="15" />SMART ACADEMIC OPERATION</span>
+        <h1>让每一份成绩，<br /><em>都有迹可循。</em></h1>
+        <p>从教学任务编排、成绩录入审核，到学业成绩单与质量分析，为高校教学运行提供一体化、规范化的数字支撑。</p>
+      </div>
+
+      <div class="visual-showcase">
+        <div class="floating-card score-card">
+          <div class="floating-card-head">
+            <span>成绩单 · 计算机科学与技术</span>
+            <span class="live-pill"><span></span>已发布</span>
+          </div>
+          <div class="course-line">
+            <div class="course-line-icon"><BookOpen :size="17" /></div>
+            <div>
+              <strong>数据结构</strong>
+              <span>专业必修 · 4.0 学分</span>
+            </div>
+            <b>92.5</b>
+          </div>
+          <div class="score-bar"><span style="width: 92.5%"></span></div>
+          <div class="floating-card-foot">
+            <span>绩点 <b>4.25</b></span>
+            <span>等级 <b>A</b></span>
+            <span>状态 <b>已通过</b></span>
+          </div>
         </div>
 
-        <div class="visual-points">
-          <div class="visual-point">
-            <span class="visual-point-index">01</span>
-            <div>
-              <strong>基础数据统一</strong>
-              <p>专业、班级、教师与课程集中维护</p>
-            </div>
+        <div class="floating-card mini-card">
+          <div class="mini-icon teal"><TrendingUp :size="19" /></div>
+          <div>
+            <span>本学期学业绩点</span>
+            <strong>3.72</strong>
           </div>
-          <div class="visual-point">
-            <span class="visual-point-index">02</span>
-            <div>
-              <strong>成绩流程规范</strong>
-              <p>教师提交、教务审核后统一发布</p>
-            </div>
+          <span class="mini-trend">↗ 0.18</span>
+        </div>
+
+        <div class="floating-card mini-card second">
+          <div class="mini-icon amber"><ShieldCheck :size="19" /></div>
+          <div>
+            <span>成绩发布流程</span>
+            <strong>三级审核</strong>
           </div>
-          <div class="visual-point">
-            <span class="visual-point-index">03</span>
-            <div>
-              <strong>学业数据可查</strong>
-              <p>按学期查询成绩单与学业绩点</p>
-            </div>
-          </div>
+          <Check :size="18" class="check-mark" />
         </div>
       </div>
 
       <div class="visual-footer">
-        <span>教学管理 · 数据规范 · 流程可查</span>
+        <span>Teaching · Learning · Insight</span>
         <span>© 2026 GradeHub</span>
       </div>
     </section>
@@ -105,18 +124,16 @@
         </form>
 
         <div class="demo-section">
-          <label class="field demo-field">
-            <span class="demo-label">
-              <strong>演示账号</strong>
-              <small>选择后自动填入账号与密码</small>
-            </span>
-            <select v-model="selectedDemo" class="input" aria-label="选择演示账号" @change="applyDemo">
-              <option value="">请选择演示账号</option>
-              <option v-for="account in demoAccounts" :key="account.username" :value="account.username">
-                {{ account.label }}（{{ account.username }}）
-              </option>
-            </select>
-          </label>
+          <div class="demo-title">
+            <span>演示账号</span>
+            <span>选择后自动填入账号与密码</span>
+          </div>
+          <select v-model="selectedDemo" class="input" aria-label="选择演示账号" @change="applyDemo">
+            <option value="">请选择演示账号</option>
+            <option v-for="account in demoAccounts" :key="account.username" :value="account.username">
+              {{ account.label }}（{{ account.username }}）
+            </option>
+          </select>
         </div>
 
         <p class="login-note">
@@ -131,7 +148,7 @@
 <script setup>
 import { reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ArrowRight, CircleAlert, Eye, EyeOff, LockKeyhole, ShieldCheck, User } from 'lucide-vue-next'
+import { ArrowRight, BookOpen, Check, CircleAlert, Eye, EyeOff, LockKeyhole, ShieldCheck, Sparkles, TrendingUp, User } from 'lucide-vue-next'
 import { auth, homeForRole } from '../stores/auth'
 import { useToast } from '../composables/useToast'
 

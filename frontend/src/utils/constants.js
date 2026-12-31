@@ -10,14 +10,14 @@ export const GRADE_STATUS = {
   PUBLISHED: { label: '已发布', tone: 'green' },
 }
 
-export const CHART_COLORS = ['#6c6c6c', '#a4a4a4', '#b1b1b1', '#7b7b7b', '#858585', '#9b9b9b', '#b8b8b8', '#9e9e9e']
+export const CHART_COLORS = ['#2f5cf6', '#14b8a6', '#f59e0b', '#8b5cf6', '#f43f5e', '#0ea5e9', '#84cc16', '#fb7185']
 
 export const BAND_COLORS = {
-  优秀: '#6c6c6c',
-  良好: '#a4a4a4',
-  中等: '#b1b1b1',
-  及格: '#7b7b7b',
-  不及格: '#858585',
+  优秀: '#2f5cf6',
+  良好: '#14b8a6',
+  中等: '#f59e0b',
+  及格: '#8b5cf6',
+  不及格: '#f43f5e',
 }
 
 export const CATEGORY_TONES = {

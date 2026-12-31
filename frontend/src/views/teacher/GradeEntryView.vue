@@ -503,7 +503,7 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #696969;
+  color: #5b6a82;
   font-size: 12px;
   font-weight: 600;
 }
@@ -519,8 +519,8 @@ onBeforeUnmount(() => {
   margin-bottom: 16px;
   padding: 24px;
   background:
-    radial-gradient(circle at 87% 20%, rgba(108, 108, 108, 0.09), transparent 30%),
-    linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+    radial-gradient(circle at 87% 20%, rgba(47, 92, 246, 0.09), transparent 30%),
+    linear-gradient(135deg, #ffffff 0%, #f7faff 100%);
 }
 
 .hero-tags {
@@ -543,16 +543,16 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 6px;
   margin: 0;
-  color: #707070;
+  color: #63718a;
   font-size: 12px;
 }
 
 .hero-class svg {
-  color: #8a8a8a;
+  color: #7d8ba1;
 }
 
 .dot {
-  color: #c8c8c8;
+  color: #c0c9d8;
 }
 
 .hero-meta {
@@ -571,7 +571,7 @@ onBeforeUnmount(() => {
 }
 
 .hero-meta svg {
-  color: #9a9a9a;
+  color: #8e9bb0;
 }
 
 .hero-stamp {
@@ -586,8 +586,8 @@ onBeforeUnmount(() => {
   width: 122px;
   height: 122px;
   border-radius: 50%;
-  background: conic-gradient(var(--primary) calc(var(--progress) * 1%), #ededed 0);
-  box-shadow: 0 12px 28px rgba(108, 108, 108, 0.12);
+  background: conic-gradient(var(--primary) calc(var(--progress) * 1%), #e7edf9 0);
+  box-shadow: 0 12px 28px rgba(47, 92, 246, 0.12);
 }
 
 .stamp-inner {
@@ -596,7 +596,7 @@ onBeforeUnmount(() => {
   width: 98px;
   height: 98px;
   border-radius: 50%;
-  background: #ffffff;
+  background: #fff;
 }
 
 .stamp-inner strong {
@@ -638,8 +638,8 @@ onBeforeUnmount(() => {
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  color: #606060;
-  background: #efefef;
+  color: #3152d8;
+  background: #e9efff;
 }
 
 .summary-intro h3 {
@@ -663,7 +663,7 @@ onBeforeUnmount(() => {
 
 .summary-grid > div {
   padding: 2px 16px;
-  border-left: 1px solid #f0f0f0;
+  border-left: 1px solid #edf0f6;
 }
 
 .summary-grid span {
@@ -681,7 +681,7 @@ onBeforeUnmount(() => {
 }
 
 .summary-grid strong.warning {
-  color: #696969;
+  color: #c62944;
 }
 
 .grade-panel {
@@ -710,13 +710,13 @@ onBeforeUnmount(() => {
 }
 
 .dirty-badge {
-  color: #777777;
-  background: #f7f7f7;
+  color: #a96900;
+  background: #fff6e3;
 }
 
 .saved-badge {
-  color: #6f6f6f;
-  background: #f6f6f6;
+  color: #0b7d6e;
+  background: #e9faf6;
 }
 
 .status-banner {
@@ -726,17 +726,17 @@ onBeforeUnmount(() => {
   margin-bottom: 14px;
   padding: 11px 13px;
   border-radius: 10px;
-  color: #606060;
-  background: #f2f2f2;
-  border: 1px solid #e5e5e5;
+  color: #3152d8;
+  background: #edf2ff;
+  border: 1px solid #dbe5ff;
   font-size: 11.5px;
   line-height: 1.6;
 }
 
 .status-banner.published {
-  color: #6f6f6f;
-  background: #f6f6f6;
-  border-color: #e8e8e8;
+  color: #0b7d6e;
+  background: #e9faf6;
+  border-color: #c9f0e8;
 }
 
 .status-banner svg {
@@ -747,7 +747,7 @@ onBeforeUnmount(() => {
 .grade-table-wrap {
   max-height: 560px;
   overflow: auto;
-  border: 1px solid #f1f1f1;
+  border: 1px solid #edf1f7;
   border-radius: 12px;
 }
 
@@ -776,10 +776,10 @@ onBeforeUnmount(() => {
   width: 92px;
   height: 34px;
   padding: 0 10px;
-  border: 1px solid #e4e4e4;
+  border: 1px solid #dfe5ef;
   border-radius: 8px;
   color: var(--ink);
-  background: #ffffff;
+  background: #fff;
   font-size: 12.5px;
   font-weight: 620;
   font-variant-numeric: tabular-nums;
@@ -789,27 +789,27 @@ onBeforeUnmount(() => {
 .score-input:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(108, 108, 108, 0.1);
+  box-shadow: 0 0 0 3px rgba(47, 92, 246, 0.1);
 }
 
 .score-input.invalid {
-  border-color: #858585;
-  background: #f9f9f9;
+  border-color: #e2526c;
+  background: #fff7f8;
 }
 
 .score-input:disabled {
-  color: #8a8a8a;
-  background: #f9f9f9;
+  color: #7d8ba0;
+  background: #f7f9fc;
 }
 
 .final-preview {
-  color: #535353;
+  color: #2344c7;
   font-weight: 720;
   font-variant-numeric: tabular-nums;
 }
 
 .final-preview.empty {
-  color: #bebebe;
+  color: #b5bfce;
 }
 
 .remark-col {
@@ -820,17 +820,17 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 34px;
   padding: 0 9px;
-  border: 1px solid #e4e4e4;
+  border: 1px solid #dfe5ef;
   border-radius: 8px;
-  color: #606060;
-  background: #ffffff;
+  color: #52617b;
+  background: #fff;
   font-size: 11.5px;
 }
 
 .remark-input:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(108, 108, 108, 0.1);
+  box-shadow: 0 0 0 3px rgba(47, 92, 246, 0.1);
 }
 
 .remark-text {

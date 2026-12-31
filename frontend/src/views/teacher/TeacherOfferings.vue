@@ -218,7 +218,7 @@ onMounted(loadOfferings)
   padding: 4px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #ffffff;
+  background: #fff;
   box-shadow: var(--shadow-sm);
 }
 
@@ -243,24 +243,24 @@ onMounted(loadOfferings)
   height: 19px;
   padding: 0 5px;
   border-radius: 7px;
-  color: #7f7f7f;
-  background: #f4f4f4;
+  color: #738097;
+  background: #f1f4fa;
   font-size: 10px;
 }
 
 .status-tab:hover {
   color: var(--ink);
-  background: #f8f8f8;
+  background: #f6f8fd;
 }
 
 .status-tab.active {
-  color: #ffffff;
+  color: #fff;
   background: var(--primary);
-  box-shadow: 0 6px 14px rgba(108, 108, 108, 0.2);
+  box-shadow: 0 6px 14px rgba(47, 92, 246, 0.2);
 }
 
 .status-tab.active span {
-  color: #ffffff;
+  color: #fff;
   background: rgba(255, 255, 255, 0.22);
 }
 
@@ -292,7 +292,7 @@ onMounted(loadOfferings)
   padding: 20px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #ffffff;
+  background: #fff;
   box-shadow: var(--shadow-sm);
   position: relative;
   overflow: hidden;
@@ -308,15 +308,15 @@ onMounted(loadOfferings)
 }
 
 .offering-card.draft::before {
-  background: #b1b1b1;
+  background: #f0a020;
 }
 
 .offering-card.submitted::before {
-  background: #777777;
+  background: #3d6cf6;
 }
 
 .offering-card.published::before {
-  background: #959595;
+  background: #10a794;
 }
 
 .offering-card:hover {
@@ -354,7 +354,7 @@ onMounted(loadOfferings)
   align-items: center;
   gap: 6px;
   margin: 0;
-  color: #767676;
+  color: #69778e;
   font-size: 11.5px;
 }
 
@@ -365,8 +365,8 @@ onMounted(loadOfferings)
   margin-top: 16px;
   padding: 14px;
   border-radius: 12px;
-  background: #fafafa;
-  border: 1px solid #f2f2f2;
+  background: #f8fafe;
+  border: 1px solid #eef2f9;
 }
 
 .info-grid span {
@@ -377,7 +377,7 @@ onMounted(loadOfferings)
 }
 
 .info-grid strong {
-  color: #404040;
+  color: #324158;
   font-size: 11.5px;
   font-weight: 620;
   line-height: 1.45;
@@ -386,7 +386,7 @@ onMounted(loadOfferings)
 .progress-block {
   margin-top: 16px;
   padding-top: 14px;
-  border-top: 1px dashed #ededed;
+  border-top: 1px dashed #e8edf5;
 }
 
 .progress-head,
@@ -400,7 +400,7 @@ onMounted(loadOfferings)
 }
 
 .progress-head strong {
-  color: #4b4b4b;
+  color: #3c4c65;
   font-weight: 650;
 }
 
@@ -408,7 +408,7 @@ onMounted(loadOfferings)
   height: 7px;
   margin: 8px 0 8px;
   border-radius: 99px;
-  background: #f2f2f2;
+  background: #eef2f8;
   overflow: hidden;
 }
 
@@ -416,23 +416,23 @@ onMounted(loadOfferings)
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #787878, #b3b3b3);
+  background: linear-gradient(90deg, #3c6bff, #80b6ff);
   transition: width 0.35s ease;
 }
 
 .draft .progress-track span {
-  background: linear-gradient(90deg, #b1b1b1, #d5d5d5);
+  background: linear-gradient(90deg, #f0a020, #ffce6a);
 }
 
 .published .progress-track span {
-  background: linear-gradient(90deg, #8d8d8d, #cdcdcd);
+  background: linear-gradient(90deg, #0f9f8c, #69e0d1);
 }
 
 .done-text {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: #797979;
+  color: #0a8877;
 }
 
 .card-footer {

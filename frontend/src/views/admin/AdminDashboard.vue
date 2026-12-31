@@ -200,7 +200,7 @@ const dashboard = ref(null)
 
 const majorChart = computed(() => barOption(dashboard.value?.studentsByMajor || [], { horizontal: true, seriesName: '学生人数' }))
 const statusChart = computed(() =>
-  donutOption(dashboard.value?.offeringStatus || [], { seriesName: '教学班', colors: ['#b1b1b1', '#6c6c6c', '#a4a4a4'] }),
+  donutOption(dashboard.value?.offeringStatus || [], { seriesName: '教学班', colors: ['#f59e0b', '#2f5cf6', '#14b8a6'] }),
 )
 const distributionChart = computed(() => {
   const items = dashboard.value?.gradeDistribution || []
@@ -247,12 +247,12 @@ onMounted(load)
   padding: 30px 34px;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  color: #ffffff;
+  color: #fff;
   background:
-    radial-gradient(circle at 13% 15%, rgba(140, 140, 140, 0.42), transparent 30%),
-    radial-gradient(circle at 88% 110%, rgba(164, 164, 164, 0.35), transparent 36%),
-    linear-gradient(118deg, #191919 0%, #292929 56%, #3a3a3a 100%);
-  box-shadow: 0 24px 55px rgba(34, 34, 34, 0.24);
+    radial-gradient(circle at 13% 15%, rgba(93, 132, 255, 0.42), transparent 30%),
+    radial-gradient(circle at 88% 110%, rgba(20, 184, 166, 0.35), transparent 36%),
+    linear-gradient(118deg, #0d1831 0%, #15284f 56%, #1d396c 100%);
+  box-shadow: 0 24px 55px rgba(15, 32, 69, 0.24);
 }
 
 .band-orb {
@@ -288,7 +288,7 @@ onMounted(load)
   gap: 6px;
   padding: 5px 9px;
   border-radius: 99px;
-  color: #e2e2e2;
+  color: #d3e3ff;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.1);
   font-size: 11px;
@@ -304,14 +304,14 @@ onMounted(load)
 }
 
 .welcome-copy h2 em {
-  color: #d4d4d4;
+  color: #7fe6d7;
   font-style: normal;
 }
 
 .welcome-copy > p {
   max-width: 660px;
   margin-top: 9px;
-  color: #c6c6c6;
+  color: #b7c7e1;
   font-size: 12.5px;
   line-height: 1.7;
 }
@@ -321,7 +321,7 @@ onMounted(load)
   flex-wrap: wrap;
   gap: 8px 16px;
   margin-top: 17px;
-  color: #e5e5e5;
+  color: #dbe6f7;
   font-size: 11.5px;
 }
 
@@ -332,7 +332,7 @@ onMounted(load)
 }
 
 .welcome-chips svg {
-  color: #cdcdcd;
+  color: #78dfd0;
 }
 
 .hero-link {
@@ -344,7 +344,7 @@ onMounted(load)
   padding: 0 14px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 10px;
-  color: #ffffff;
+  color: #fff;
   background: rgba(255, 255, 255, 0.13);
   font-size: 12px;
   font-weight: 650;
@@ -368,13 +368,13 @@ onMounted(load)
   padding: 20px;
   border-radius: 18px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(20, 20, 20, 0.28);
+  background: rgba(10, 20, 40, 0.28);
   backdrop-filter: blur(8px);
 }
 
 .welcome-score > span {
   display: block;
-  color: #bebebe;
+  color: #aebfda;
   font-size: 11px;
 }
 
@@ -390,7 +390,7 @@ onMounted(load)
 .welcome-score small {
   display: block;
   margin-top: 4px;
-  color: #d3d3d3;
+  color: #81e4d4;
   font-size: 11px;
 }
 
@@ -406,12 +406,12 @@ onMounted(load)
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #919191, #d4d4d4);
+  background: linear-gradient(90deg, #5d8cff, #7fe6d7);
 }
 
 .welcome-score p {
   margin-top: 11px;
-  color: #a0a0a0;
+  color: #8da1c1;
   font-size: 10px;
 }
 
@@ -422,7 +422,7 @@ onMounted(load)
   padding: 16px 20px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #ffffff;
+  background: #fff;
   box-shadow: var(--shadow-sm);
 }
 
@@ -432,7 +432,7 @@ onMounted(load)
 }
 
 .quick-metrics > div + div {
-  border-left: 1px solid #f2f2f2;
+  border-left: 1px solid #eff2f8;
 }
 
 .metric-dot {
@@ -444,10 +444,10 @@ onMounted(load)
   border-radius: 50%;
 }
 
-.metric-dot.blue { background: #787878; }
-.metric-dot.violet { background: #7b7b7b; }
-.metric-dot.teal { background: #a4a4a4; }
-.metric-dot.rose { background: #858585; }
+.metric-dot.blue { background: #3c6bff; }
+.metric-dot.violet { background: #8b5cf6; }
+.metric-dot.teal { background: #14b8a6; }
+.metric-dot.rose { background: #f43f5e; }
 
 .quick-metrics p {
   color: var(--muted);

@@ -279,7 +279,7 @@ const scoreOption = computed(() => {
   const items = analytics.value?.scoreDistribution || []
   return barOption(items, {
     seriesName: '成绩记录数',
-    colorList: items.map((item) => BAND_COLORS[item.name] || '#6c6c6c'),
+    colorList: items.map((item) => BAND_COLORS[item.name] || '#2f5cf6'),
   })
 })
 
@@ -288,7 +288,7 @@ const pointOption = computed(() => {
   return barOption(items, {
     horizontal: true,
     seriesName: '成绩记录数',
-    color: '#a4a4a4',
+    color: '#14b8a6',
   })
 })
 
@@ -380,12 +380,12 @@ onMounted(loadAnalytics)
 }
 
 .fail-count {
-  color: #696969;
+  color: #c62944;
   font-weight: 700;
 }
 
 .low-gpa {
-  color: #696969;
+  color: #c62944;
 }
 
 .small {

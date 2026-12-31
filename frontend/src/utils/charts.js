@@ -2,8 +2,8 @@ import * as echarts from 'echarts'
 import { CHART_COLORS } from './constants'
 import { shortSemester } from './format'
 
-const AXIS_LABEL = { color: '#8f8f8f', fontSize: 11 }
-const SPLIT_LINE = { lineStyle: { color: '#f1f1f1', type: 'dashed' } }
+const AXIS_LABEL = { color: '#8490a3', fontSize: 11 }
+const SPLIT_LINE = { lineStyle: { color: '#eef1f7', type: 'dashed' } }
 
 function categoryLabels(items, horizontal) {
   const rotate = !horizontal && items.length > 6 ? 28 : 0
@@ -11,12 +11,12 @@ function categoryLabels(items, horizontal) {
     type: 'category',
     data: items.map((item) => item.name),
     axisTick: { show: false },
-    axisLine: { lineStyle: { color: '#ececec' } },
+    axisLine: { lineStyle: { color: '#e8ecf4' } },
     axisLabel: { ...AXIS_LABEL, rotate, interval: 0, hideOverlap: true },
   }
 }
 
-export function barOption(items, { horizontal = false, seriesName = '数量', color = '#6c6c6c', colorList = null } = {}) {
+export function barOption(items, { horizontal = false, seriesName = '数量', color = '#2f5cf6', colorList = null } = {}) {
   const data = items.map((item, index) => ({
     value: Number(item.value || 0),
     itemStyle: {
@@ -46,7 +46,7 @@ export function barOption(items, { horizontal = false, seriesName = '数量', co
         label: {
           show: true,
           position: horizontal ? 'right' : 'top',
-          color: '#6f6f6f',
+          color: '#617086',
           fontSize: 10,
         },
       },
@@ -64,7 +64,7 @@ export function donutOption(items, { seriesName = '分布', colors = CHART_COLOR
       itemWidth: 8,
       itemHeight: 8,
       itemGap: 14,
-      textStyle: { color: '#737373', fontSize: 11 },
+      textStyle: { color: '#64748b', fontSize: 11 },
     },
     series: [
       {
@@ -83,7 +83,7 @@ export function donutOption(items, { seriesName = '分布', colors = CHART_COLOR
   }
 }
 
-export function lineOption(items, { seriesName = 'GPA', color = '#6c6c6c', yMin = 0, yMax = 5 } = {}) {
+export function lineOption(items, { seriesName = 'GPA', color = '#2f5cf6', yMin = 0, yMax = 4 } = {}) {
   return {
     tooltip: { trigger: 'axis' },
     grid: { left: 8, right: 18, top: 20, bottom: 8, containLabel: true },
@@ -92,7 +92,7 @@ export function lineOption(items, { seriesName = 'GPA', color = '#6c6c6c', yMin 
       boundaryGap: false,
       data: items.map((item) => shortSemester(item.name)),
       axisTick: { show: false },
-      axisLine: { lineStyle: { color: '#ececec' } },
+      axisLine: { lineStyle: { color: '#e8ecf4' } },
       axisLabel: { ...AXIS_LABEL, hideOverlap: true },
     },
     yAxis: {
@@ -111,7 +111,7 @@ export function lineOption(items, { seriesName = 'GPA', color = '#6c6c6c', yMin 
         symbolSize: 7,
         data: items.map((item) => Number(item.value || 0)),
         lineStyle: { width: 2.5, color },
-        itemStyle: { color, borderColor: '#ffffff', borderWidth: 2 },
+        itemStyle: { color, borderColor: '#fff', borderWidth: 2 },
         areaStyle: {
           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
             { offset: 0, color: `${color}38` },
@@ -123,6 +123,6 @@ export function lineOption(items, { seriesName = 'GPA', color = '#6c6c6c', yMin 
   }
 }
 
-export function horizontalRankOption(items, { seriesName = '数量', color = '#6c6c6c' } = {}) {
+export function horizontalRankOption(items, { seriesName = '数量', color = '#2f5cf6' } = {}) {
   return barOption(items, { horizontal: true, seriesName, color })
 }

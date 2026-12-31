@@ -7,7 +7,7 @@ GradeHub 是一个面向高校教务场景的成绩管理平台，覆盖 **教�
 - 部署：Docker Compose（MySQL 8.4 + 后端 + Nginx 前端）
 - 测试数据：4 个专业、12 个行政班、16 名教师、120 名学生、24 门课程、108 个教学班、1080 条选课记录
 - 源码仓库：[Past-redress/gradehub](https://github.com/Past-redress/gradehub)
-- 容器验证：[`.github/workflows/docker-verify.yml`](.github/workflows/docker-verify.yml) 在 GitHub Actions 中构建并启动完整 Compose 栈
+- 容器验证：[`.github/workflows/docker-verify.yml`](.github/workflows/docker-verify.yml) 在 GitHub Actions 中构建并启动完整 Compose 栈，工作流已成功运行
 
 ---
 

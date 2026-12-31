@@ -671,7 +671,7 @@ onMounted(async () => {
   padding: 14px 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #ffffff;
+  background: #fff;
   box-shadow: var(--shadow-sm);
 }
 
@@ -680,22 +680,22 @@ onMounted(async () => {
   height: 9px;
   border-radius: 50%;
   background: var(--primary);
-  box-shadow: 0 0 0 5px rgba(108, 108, 108, 0.1);
+  box-shadow: 0 0 0 5px rgba(47, 92, 246, 0.1);
   flex: 0 0 auto;
 }
 
 .flow-dot.draft {
-  background: #b1b1b1;
-  box-shadow: 0 0 0 5px rgba(177, 177, 177, 0.12);
+  background: #f0a020;
+  box-shadow: 0 0 0 5px rgba(240, 160, 32, 0.12);
 }
 
 .flow-dot.submitted {
-  background: #777777;
+  background: #3d6cf6;
 }
 
 .flow-dot.published {
-  background: #959595;
-  box-shadow: 0 0 0 5px rgba(149, 149, 149, 0.12);
+  background: #10a794;
+  box-shadow: 0 0 0 5px rgba(16, 167, 148, 0.12);
 }
 
 .flow-cell small {
@@ -732,8 +732,8 @@ onMounted(async () => {
   width: 34px;
   height: 34px;
   border-radius: 11px;
-  color: #606060;
-  background: #ebebeb;
+  color: #3152d8;
+  background: #e4ebff;
   font-size: 13px;
   font-weight: 700;
 }
@@ -744,7 +744,7 @@ onMounted(async () => {
 
 .slash {
   margin: 0 2px;
-  color: #c0c0c0;
+  color: #b7c1d3;
 }
 
 .offering-actions {
@@ -759,8 +759,8 @@ onMounted(async () => {
 }
 
 .icon-button.publish {
-  color: #797979;
-  background: #f6f6f6;
+  color: #0a8877;
+  background: #e9faf6;
 }
 
 .id-context,
@@ -769,15 +769,15 @@ onMounted(async () => {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
   margin-bottom: 18px;
-  border: 1px solid #ededed;
+  border: 1px solid #e9edf5;
   border-radius: 12px;
   overflow: hidden;
-  background: #ededed;
+  background: #e9edf5;
 }
 
 .edit-context > div {
   padding: 11px 14px;
-  background: #fbfbfb;
+  background: #f9fbff;
 }
 
 .edit-context span {
@@ -802,8 +802,8 @@ onMounted(async () => {
 .grade-stat-row > div {
   padding: 11px 12px;
   border-radius: 11px;
-  background: #f9f9f9;
-  border: 1px solid #f2f2f2;
+  background: #f7f9fd;
+  border: 1px solid #eef2f8;
 }
 
 .grade-stat-row span {
@@ -820,7 +820,7 @@ onMounted(async () => {
 }
 
 .danger-text {
-  color: #696969;
+  color: #c62944;
 }
 
 .grade-meta-line {
@@ -841,7 +841,7 @@ onMounted(async () => {
 .grade-table-wrap {
   max-height: 420px;
   overflow: auto;
-  border: 1px solid #f1f1f1;
+  border: 1px solid #edf1f7;
   border-radius: 12px;
 }
 
@@ -869,7 +869,7 @@ onMounted(async () => {
   align-items: center;
   gap: 10px;
   padding: 28px 16px;
-  color: #696969;
+  color: #c62944;
   font-size: 12.5px;
 }
 
